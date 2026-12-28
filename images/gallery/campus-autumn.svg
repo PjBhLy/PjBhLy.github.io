@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" width="900" height="1120">
+  <defs>
+    <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c4c70"/>
+      <stop offset="42%" stop-color="#b87b65"/>
+      <stop offset="76%" stop-color="#ebb471"/>
+      <stop offset="100%" stop-color="#f7d8a3"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="62%" r="36%">
+      <stop offset="0%" stop-color="#fff8e0" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#f5c678" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f5c678" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d79f5e"/>
+      <stop offset="100%" stop-color="#4e392d"/>
+    </linearGradient>
+    <linearGradient id="goldLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8d468"/>
+      <stop offset="60%" stop-color="#dfa036"/>
+      <stop offset="100%" stop-color="#b06a1e"/>
+    </linearGradient>
+    <linearGradient id="goldLeaf2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe58c"/>
+      <stop offset="100%" stop-color="#c97d24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="1120" fill="url(#skyA)"/>
+  <rect width="900" height="1120" fill="url(#sunGlow)"/>
+
+  <!-- Distant library silhouette -->
+  <g fill="#4c3e45" opacity="0.58">
+    <rect x="275" y="615" width="350" height="115" rx="3"/>
+    <rect x="330" y="575" width="240" height="45" rx="2"/>
+    <rect x="300" y="640" width="24" height="58" fill="#f7cf86" opacity="0.35"/>
+    <rect x="342" y="640" width="24" height="58" fill="#f7cf86" opacity="0.35"/>
+    <rect x="384" y="640" width="24" height="58" fill="#f7cf86" opacity="0.35"/>
+    <rect x="492" y="640" width="24" height="58" fill="#f7cf86" opacity="0.35"/>
+    <rect x="534" y="640" width="24" height="58" fill="#f7cf86" opacity="0.35"/>
+    <rect x="576" y="640" width="24" height="58" fill="#f7cf86" opacity="0.35"/>
+  </g>
+
+  <!-- Setting sun disc -->
+  <circle cx="450" cy="655" r="48" fill="#fff7db" opacity="0.88"/>
+
+  <!-- Avenue ground & perspective stone walkway -->
+  <rect x="0" y="725" width="900" height="395" fill="#5e4332"/>
+  <polygon points="395,725 505,725 760,1120 140,1120" fill="url(#pathGrad)"/>
+  <g stroke="#f6d699" stroke-opacity="0.22" stroke-width="2">
+    <line x1="365" y1="775" x2="535" y2="775"/>
+    <line x1="322" y1="840" x2="578" y2="840"/>
+    <line x1="270" y1="920" x2="630" y2="920"/>
+    <line x1="204" y1="1020" x2="696" y2="1020"/>
+  </g>
+
+  <!-- Ginkgo tree trunks lining left and right -->
+  <g fill="#3a2924">
+    <path d="M90,1120 L108,350 L146,350 L158,1120 Z"/>
+    <path d="M235,960 L246,450 L272,450 L280,960 Z" opacity="0.85"/>
+    <path d="M332,825 L339,540 L355,540 L360,825 Z" opacity="0.68"/>
+    <path d="M810,1120 L792,350 L754,350 L742,1120 Z"/>
+    <path d="M665,960 L654,450 L628,450 L620,960 Z" opacity="0.85"/>
+    <path d="M568,825 L561,540 L545,540 L540,825 Z" opacity="0.68"/>
+  </g>
+
+  <!-- Golden ginkgo canopy arches -->
+  <g fill="url(#goldLeaf)" opacity="0.92">
+    <circle cx="95" cy="240" r="195"/>
+    <circle cx="245" cy="310" r="145"/>
+    <circle cx="330" cy="420" r="95" opacity="0.85"/>
+    <circle cx="805" cy="240" r="195"/>
+    <circle cx="655" cy="310" r="145"/>
+    <circle cx="570" cy="420" r="95" opacity="0.85"/>
+  </g>
+  <g fill="url(#goldLeaf2)" opacity="0.72">
+    <circle cx="170" cy="145" r="160"/>
+    <circle cx="345" cy="185" r="125"/>
+    <circle cx="730" cy="145" r="160"/>
+    <circle cx="555" cy="185" r="125"/>
+    <circle cx="450" cy="115" r="120"/>
+  </g>
+
+  <!-- Warm sunbeams filtering down -->
+  <g opacity="0.16" fill="#fff3c4">
+    <polygon points="435,655 170,1120 270,1120"/>
+    <polygon points="465,655 630,1120 730,1120"/>
+    <polygon points="450,655 410,1120 490,1120"/>
+  </g>
+
+  <!-- Drifting golden ginkgo leaves -->
+  <g fill="#f9d66b" opacity="0.9">
+    <ellipse cx="290" cy="540" rx="9" ry="5" transform="rotate(-24 290 540)"/>
+    <ellipse cx="380" cy="490" rx="7" ry="4" transform="rotate(18 380 490)"/>
+    <ellipse cx="520" cy="560" rx="8" ry="4" transform="rotate(-12 520 560)"/>
+    <ellipse cx="620" cy="470" rx="10" ry="5" transform="rotate(32 620 470)"/>
+    <ellipse cx="440" cy="860" rx="11" ry="5" transform="rotate(10 440 860)"/>
+    <ellipse cx="320" cy="965" rx="12" ry="5" transform="rotate(-18 320 965)"/>
+    <ellipse cx="565" cy="990" rx="11" ry="5" transform="rotate(22 565 990)"/>
+    <ellipse cx="475" cy="1050" rx="13" ry="6" transform="rotate(-8 475 1050)"/>
+    <ellipse cx="230" cy="1045" rx="12" ry="5" transform="rotate(15 230 1045)"/>
+    <ellipse cx="660" cy="1065" rx="12" ry="5" transform="rotate(-20 660 1065)"/>
+  </g>
+</svg>

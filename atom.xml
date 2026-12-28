@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Pig-headed · 半岛铁盒</title>
+  <subtitle>Research · AI Agent &amp; Infra · Life Notes</subtitle>
+  <link href="https://pjbhly.github.io/atom.xml" rel="self"/>
+  <link href="https://pjbhly.github.io/"/>
+  <updated>2026-12-28T16:12:21.833Z</updated>
+  <id>https://pjbhly.github.io/</id>
+  <author>
+    <name>半岛铁盒</name>
+  </author>
+  <entry>
+    <title>博客 2.0 启航：科研、工程与光影的全新数字花园</title>
+    <link href="https://pjbhly.github.io/posts/2026/12/28/welcome-to-blog-v2/"/>
+    <id>https://pjbhly.github.io/posts/2026/12/28/welcome-to-blog-v2/</id>
+    <published>2026-12-28T15:40:00.000Z</published>
+    <updated>2026-12-28T16:12:21.833Z</updated>
+    <summary type="text">告别过去简陋的单页导航，我将个人博客彻底重构为覆盖科研主页、三大实习方向罗盘、光影照片墙、独立 HTML 实验田与本地 SQLite 后端的全功能个人站点。</summary>
+  </entry>
+  <entry>
+    <title>深度学习科研工作流：从实验管理到论文写作的实战清单</title>
+    <link href="https://pjbhly.github.io/posts/2026/12/24/research-paper-workflow/"/>
+    <id>https://pjbhly.github.io/posts/2026/12/24/research-paper-workflow/</id>
+    <published>2026-12-24T13:30:00.000Z</published>
+    <updated>2026-12-28T16:12:21.855Z</updated>
+    <summary type="text">梳理深度学习科研中提升复现效率与写作质量的工程化习惯，顺便检验博客对 KaTeX 数学公式、代码块与右侧目录大纲的完整排版支持。</summary>
+  </entry>
+  <entry>
+    <title>实习方向思考：后端开发、AI Agent 与 AI Infra 的交叉点在哪里？</title>
+    <link href="https://pjbhly.github.io/posts/2026/12/19/internship-compass-backend-agent-infra/"/>
+    <id>https://pjbhly.github.io/posts/2026/12/19/internship-compass-backend-agent-infra/</id>
+    <published>2026-12-19T11:20:00.000Z</published>
+    <updated>2026-12-28T16:12:21.882Z</updated>
+    <summary type="text">论文投稿后的下一步是走向一线工程实习。本文梳理我在后端、AI Agent 与 AI Infra 三个方向上的观察、共性底座以及并行准备策略。</summary>
+  </entry>
+</feed>

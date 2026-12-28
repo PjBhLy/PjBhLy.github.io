@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>工程与实习方向 · Pig-headed · 半岛铁盒</title>
+  <meta name="description" content="西北工业大学 CS 研究生 · 深度学习科研、后端 / AI Agent / Infra 工程笔记与生活光影记录" />
+  <meta property="og:title" content="工程与实习方向 · Pig-headed · 半岛铁盒" />
+  <meta property="og:description" content="西北工业大学 CS 研究生 · 深度学习科研、后端 / AI Agent / Infra 工程笔记与生活光影记录" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/images/avatar.jpg" />
+  <link rel="alternate" type="application/atom+xml" title="Pig-headed · 半岛铁盒" href="/atom.xml" />
+
+  <!-- Zero-FOUC Theme Initialization -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('atelier-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/css/atelier.css" />
+
+  
+
+  <script>
+    window.__ATELIER_CONFIG__ = {
+      localApiUrl: "http://localhost:4100",
+      prodApiUrl: "",
+      githubLiveStats: true,
+      siteUrl: "https://pjbhly.github.io"
+    };
+  </script>
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body>
+  <div class="reading-progress" id="reading-progress"></div>
+
+  
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand-link">
+      <img src="/images/avatar.jpg" alt="半岛铁盒" class="brand-avatar" />
+      <span class="brand-text">
+        <span class="brand-title">半岛铁盒</span>
+        <span class="brand-sub">Pig-headed · NPU</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      
+        <a href="/" class="nav-item ">首页</a>
+      
+        <a href="/research/" class="nav-item ">科研</a>
+      
+        <a href="/career/" class="nav-item active">工程与实习</a>
+      
+        <a href="/archives/" class="nav-item ">文章</a>
+      
+        <a href="/gallery/" class="nav-item ">照片墙</a>
+      
+        <a href="/moments/" class="nav-item ">近况</a>
+      
+        <a href="/labs/" class="nav-item ">实验田</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="search-trigger" id="search-trigger" aria-label="站内搜索">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <span class="search-label">搜索</span>
+        <span class="kbd-hint">⌘K</span>
+      </button>
+
+      <button type="button" class="icon-action-btn" id="theme-toggle-btn" title="切换明暗主题">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+
+      <button type="button" class="icon-action-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="展开菜单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer">
+  <div class="mobile-nav-grid">
+    
+      <a href="/">
+        <span>首页</span>
+        <span class="en">Home</span>
+      </a>
+    
+      <a href="/research/">
+        <span>科研</span>
+        <span class="en">Research</span>
+      </a>
+    
+      <a href="/career/">
+        <span>工程与实习</span>
+        <span class="en">Career</span>
+      </a>
+    
+      <a href="/archives/">
+        <span>文章</span>
+        <span class="en">Writing</span>
+      </a>
+    
+      <a href="/gallery/">
+        <span>照片墙</span>
+        <span class="en">Gallery</span>
+      </a>
+    
+      <a href="/moments/">
+        <span>近况</span>
+        <span class="en">Moments</span>
+      </a>
+    
+      <a href="/labs/">
+        <span>实验田</span>
+        <span class="en">Labs</span>
+      </a>
+    
+    <a href="/about/"><span>关于与留言</span><span class="en">About</span></a>
+    <a href="/friends/"><span>友链</span><span class="en">Friends</span></a>
+  </div>
+</div>
+
+
+  <main class="site-main">
+    <div class="container">
+      
+<section class="page-hero">
+  <div class="eyebrow">Engineering · Career Compass · Projects</div>
+  <h1 class="page-title">工程实践与实习方向</h1>
+  <p class="page-lead">
+    目前专注把当前科研论文打磨发表；同时面向后续实习，在「后端开发」「AI Agent」「AI Infra」三个方向并行积累知识体系、源码笔记与可展示的工程项目。
+  </p>
+</section>
+
+<!-- 1. Three-Track Interactive Explorer -->
+<section id="tracks">
+  <div class="section-head">
+    <div>
+      <h2>实习方向罗盘 · Track Explorer</h2>
+      <div class="section-sub">点击切换三大候选方向，查看核心关注议题、技能图谱与准备清单</div>
+    </div>
+  </div>
+
+  <div class="track-tabs">
+    
+      <button type="button" class="track-tab active" data-track="backend">
+        ⚙️ 后端开发 · Backend Engineering
+      </button>
+    
+      <button type="button" class="track-tab " data-track="agent">
+        🤖 AI Agent · 智能体工程
+      </button>
+    
+      <button type="button" class="track-tab " data-track="infra">
+        🚀 AI Infra · 训练与推理系统
+      </button>
+    
+  </div>
+
+  
+    <div class="track-panel active" data-track-panel="backend">
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+            <h3 style="font-family:var(--font-serif);font-size:21px;margin:0">⚙️ 后端开发 · Backend Engineering</h3>
+            <span class="badge badge-accent">重点候选</span>
+          </div>
+          <p style="font-size:14px;color:var(--text-secondary);margin:0 0 16px">扎实的后端工程能力是任何系统方向的底座。重点打磨并发编程、MySQL/Redis 底层原理、RPC 与微服务治理、以及可观测性与稳定性工程。</p>
+
+          <h4 style="font-size:13px;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;margin:0 0 10px">核心探索议题</h4>
+          <ul style="margin:0;padding-left:20px;font-size:14px;color:var(--text-secondary)">
+            
+              <li style="margin-bottom:6px">语言与运行时：Java / Go / Python 并发模型与内存管理</li>
+            
+              <li style="margin-bottom:6px">存储与缓存：MySQL InnoDB 索引/事务/MVCC、Redis 数据结构与持久化</li>
+            
+              <li style="margin-bottom:6px">分布式系统：Raft 一致性、分布式锁、消息队列削峰与幂等设计</li>
+            
+              <li style="margin-bottom:6px">工程实践：REST/gRPC API 设计、Docker 容器化与 CI/CD 自动化</li>
+            
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4 style="font-size:13px;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;margin:0 0 14px">当前准备度与里程碑</h4>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>Java / Python / Go 基础与并发</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">78%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:78%"></div>
+              </div>
+            </div>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>数据库与缓存 (MySQL / SQLite / Redis)</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">72%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:72%"></div>
+              </div>
+            </div>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>计算机网络、操作系统与 Linux 排障</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">75%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:75%"></div>
+              </div>
+            </div>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>后端系统设计与高并发实战</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">65%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:65%"></div>
+              </div>
+            </div>
+          
+
+          
+            <div style="margin-top:16px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg-subtle);border:1px solid var(--border);font-size:13px">
+              <strong style="color:var(--accent)">Next Milestone：</strong>完成一个带压测报告和可观测性监控的分布式后端服务项目。
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  
+    <div class="track-panel " data-track-panel="agent">
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+            <h3 style="font-family:var(--font-serif);font-size:21px;margin:0">🤖 AI Agent · 智能体工程</h3>
+            <span class="badge badge-accent">高潜探索</span>
+          </div>
+          <p style="font-size:14px;color:var(--text-secondary);margin:0 0 16px">连接深度学习科研背景与真实应用落地最紧密的方向。关注 Agent 如何稳定调用工具、管理长上下文记忆、通过沙盒执行代码并建立自动化评测体系。</p>
+
+          <h4 style="font-size:13px;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;margin:0 0 10px">核心探索议题</h4>
+          <ul style="margin:0;padding-left:20px;font-size:14px;color:var(--text-secondary)">
+            
+              <li style="margin-bottom:6px">核心架构：ReAct / Plan-and-Execute / Multi-Agent 协作与状态机编排</li>
+            
+              <li style="margin-bottom:6px">上下文工程：长短时记忆分层、RAG 混合检索与 Prompt Caching 优化</li>
+            
+              <li style="margin-bottom:6px">协议与工具：Function Calling、MCP (Model Context Protocol) 生态与沙盒隔离</li>
+            
+              <li style="margin-bottom:6px">评测与可靠性：Trajectory Trace 追踪、Benchmark 评测集构建与失败归因</li>
+            
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4 style="font-size:13px;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;margin:0 0 14px">当前准备度与里程碑</h4>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>LLM API / Tool Calling / Structured Output</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">80%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:80%"></div>
+              </div>
+            </div>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>RAG 与向量检索 / 上下文工程</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">70%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:70%"></div>
+              </div>
+            </div>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>Agent Runtime &amp; 评测闭环设计</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">64%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:64%"></div>
+              </div>
+            </div>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>端到端全栈 Demo 落地</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">74%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:74%"></div>
+              </div>
+            </div>
+          
+
+          
+            <div style="margin-top:16px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg-subtle);border:1px solid var(--border);font-size:13px">
+              <strong style="color:var(--accent)">Next Milestone：</strong>开源一个面向科研论文复现与代码阅读的轻量化 Coding/Research Agent。
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  
+    <div class="track-panel " data-track-panel="infra">
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+            <h3 style="font-family:var(--font-serif);font-size:21px;margin:0">🚀 AI Infra · 训练与推理系统</h3>
+            <span class="badge badge-accent">硬核进阶</span>
+          </div>
+          <p style="font-size:14px;color:var(--text-secondary);margin:0 0 16px">将计算机系统底层的严谨与大模型规模化需求结合。关注如何让模型跑得更快、显存更省、集群利用率更高，是从算法研究走向系统架构的硬核赛道。</p>
+
+          <h4 style="font-size:13px;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;margin:0 0 10px">核心探索议题</h4>
+          <ul style="margin:0;padding-left:20px;font-size:14px;color:var(--text-secondary)">
+            
+              <li style="margin-bottom:6px">推理框架源码：vLLM / SGLang 调度器、Continuous Batching 与 Prefix Caching</li>
+            
+              <li style="margin-bottom:6px">分布式训练：DDP / FSDP / DeepSpeed ZeRO 与 Megatron-LM 3D 并行</li>
+            
+              <li style="margin-bottom:6px">底层加速：PyTorch Autograd/Compile、Triton Kernel 与 CUDA 内存层级</li>
+            
+              <li style="margin-bottom:6px">集群与调度：NCCL 集合通信、Profiling (Nsight / PyTorch Profiler) 瓶颈定位</li>
+            
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4 style="font-size:13px;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;margin:0 0 14px">当前准备度与里程碑</h4>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>PyTorch 底层机制与分布式训练 (DDP/FSDP)</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">72%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:72%"></div>
+              </div>
+            </div>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>LLM 推理优化原理 (KV Cache / Quantization)</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">66%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:66%"></div>
+              </div>
+            </div>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>C++ / CUDA / Triton 算子基础</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">52%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:52%"></div>
+              </div>
+            </div>
+          
+            <div class="skill-bar-row">
+              <div class="skill-bar-head">
+                <span>GPU 集群 Profiling 与性能调优</span>
+                <span style="font-family:var(--font-mono);color:var(--text-muted)">58%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fg" style="width:58%"></div>
+              </div>
+            </div>
+          
+
+          
+            <div style="margin-top:16px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg-subtle);border:1px solid var(--border);font-size:13px">
+              <strong style="color:var(--accent)">Next Milestone：</strong>手写极简版 Transformer 推理引擎（含 KV Cache 与 Triton Attention Kernel）并输出性能 Benchmark。
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  
+</section>
+
+<!-- 2. Engineering Projects Showcase -->
+<section class="section-block" id="projects">
+  <div class="section-head">
+    <div>
+      <h2>项目与开源作品 · Projects</h2>
+      <div class="section-sub">支持自动拉取 GitHub 实时 Star / Fork 数据，随时补充你的科研工具与工程项目</div>
+    </div>
+    <a href="https://github.com/PjBhLy" target="_blank" class="section-more">GitHub 主页 ↗</a>
+  </div>
+
+  <div class="grid-3">
+    
+      <article class="card card-interactive project-card">
+        <div>
+          <div class="project-card-top" style="margin-bottom:10px">
+            <span class="badge badge-accent">Full-Stack / Backend</span>
+            
+              <span class="github-stats-pill" data-github-repo="PjBhLy/PjBhLy.github.io">GitHub</span>
+            
+          </div>
+          <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 8px">Atelier · 个人全栈科研与生活博客</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 12px">基于 Hexo 定制的学术与工程双模个人站，集成 Cmd+K 全站检索、KaTeX 公式渲染、光影照片墙，以及零依赖 Node.js + SQLite 后端与本地内容 Studio。</p>
+          
+            <ul style="margin:0 0 12px;padding-left:18px;font-size:13px;color:var(--text-muted)">
+              
+                <li style="margin-bottom:4px">构建期自动生成全站搜索索引、Atom RSS 与 Sitemap</li>
+              
+                <li style="margin-bottom:4px">前后端分离双模适配：本地 SQLite / 线上 Cloudflare Workers</li>
+              
+                <li style="margin-bottom:4px">独立 skip_render 沙盒托管零依赖交互 HTML 页面</li>
+              
+            </ul>
+          
+        </div>
+
+        <div>
+          <div class="tag-list" style="margin-bottom:12px">
+            
+              <span class="tag-pill">Node.js</span>
+            
+              <span class="tag-pill">SQLite</span>
+            
+              <span class="tag-pill">Hexo</span>
+            
+              <span class="tag-pill">Cloudflare Workers</span>
+            
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            
+              <a href="https://github.com/PjBhLy/PjBhLy.github.io" target="_blank" class="btn btn-sm">源码仓库 ↗</a>
+            
+            
+              <a href="https://pjbhly.github.io/" target="_blank" class="btn btn-sm btn-primary">在线预览 ↗</a>
+            
+          </div>
+        </div>
+      </article>
+    
+      <article class="card card-interactive project-card">
+        <div>
+          <div class="project-card-top" style="margin-bottom:10px">
+            <span class="badge badge-accent">AI Agent</span>
+            
+              <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)">2027 Roadmap</span>
+            
+          </div>
+          <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 8px">Research-Agent Workbench (规划中)</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 12px">面向论文精读与实验记录的轻量 Agent 工具链：自动解析 PDF 结构、整理消融实验对比表并生成结构化 Markdown 笔记。</p>
+          
+            <ul style="margin:0 0 12px;padding-left:18px;font-size:13px;color:var(--text-muted)">
+              
+                <li style="margin-bottom:4px">基于结构化 Tool Calling 与多步骤验证循环</li>
+              
+                <li style="margin-bottom:4px">支持对接本地 Obsidian / Hexo 博客工作流</li>
+              
+            </ul>
+          
+        </div>
+
+        <div>
+          <div class="tag-list" style="margin-bottom:12px">
+            
+              <span class="tag-pill">Python</span>
+            
+              <span class="tag-pill">LLM API</span>
+            
+              <span class="tag-pill">MCP</span>
+            
+              <span class="tag-pill">RAG</span>
+            
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            
+              <a href="https://github.com/PjBhLy" target="_blank" class="btn btn-sm">源码仓库 ↗</a>
+            
+            
+          </div>
+        </div>
+      </article>
+    
+      <article class="card card-interactive project-card">
+        <div>
+          <div class="project-card-top" style="margin-bottom:10px">
+            <span class="badge badge-accent">AI Infra</span>
+            
+              <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)">2027 Roadmap</span>
+            
+          </div>
+          <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 8px">Mini-LLM-Serving Benchmark (规划中)</h3>
+          <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 12px">从零梳理 LLM 推理引擎核心模块，对比 Prefill / Decode 阶段延迟、KV Cache 显存占用与不同量化精度下的吞吐表现。</p>
+          
+            <ul style="margin:0 0 12px;padding-left:18px;font-size:13px;color:var(--text-muted)">
+              
+                <li style="margin-bottom:4px">聚焦 TTFT / TPOT 指标剖析与显存带宽瓶颈</li>
+              
+                <li style="margin-bottom:4px">配套可视化性能报告与源码阅读系列文章</li>
+              
+            </ul>
+          
+        </div>
+
+        <div>
+          <div class="tag-list" style="margin-bottom:12px">
+            
+              <span class="tag-pill">PyTorch</span>
+            
+              <span class="tag-pill">Triton</span>
+            
+              <span class="tag-pill">vLLM</span>
+            
+              <span class="tag-pill">Profiling</span>
+            
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            
+              <a href="https://github.com/PjBhLy" target="_blank" class="btn btn-sm">源码仓库 ↗</a>
+            
+            
+          </div>
+        </div>
+      </article>
+    
+  </div>
+</section>
+
+<!-- 3. Printable Online CV Preview (Ready for Internship Applications) -->
+<section class="section-block" id="cv">
+  <div class="section-head">
+    <div>
+      <h2>在线简历骨架 · Web CV Ready</h2>
+      <div class="section-sub">论文发表后可直接完善 source/_data/career.yml 并通过浏览器一键打印导出为精致 PDF 简历</div>
+    </div>
+    <button type="button" class="btn btn-sm no-print" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+
+  <div class="card">
+    <div class="grid-2">
+      <div>
+        <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 12px">教育背景 · Education</h3>
+        
+          <div style="margin-bottom:14px">
+            <div style="font-weight:700;font-size:15px">西北工业大学 · Northwestern Polytechnical University (NPU)</div>
+            <div style="font-size:13.5px;color:var(--text-secondary)">计算机科学 · 在读研究生 · 在读中</div>
+            
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">研究方向：深度学习 / AI Systems；当前正在推进核心论文投稿。</div>
+            
+          </div>
+        
+          <div style="margin-bottom:14px">
+            <div style="font-weight:700;font-size:15px">本科阶段（可在 source/_data/career.yml 补充完善）</div>
+            <div style="font-size:13.5px;color:var(--text-secondary)">计算机相关专业 · 学士 · Undergraduate</div>
+            
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">扎实的数据结构、操作系统、计算机网络与后端开发基础。</div>
+            
+          </div>
+        
+      </div>
+
+      <div>
+        <h3 style="font-family:var(--font-serif);font-size:18px;margin:0 0 12px">技术栈矩阵 · Technical Stack</h3>
+        
+          <div style="margin-bottom:10px;font-size:13.5px">
+            <strong style="color:var(--text)">编程语言：</strong>
+            <span style="color:var(--text-secondary)">Python, Java, C/C++, JavaScript / TypeScript, SQL</span>
+          </div>
+        
+          <div style="margin-bottom:10px;font-size:13.5px">
+            <strong style="color:var(--text)">AI 与科研：</strong>
+            <span style="color:var(--text-secondary)">PyTorch, Transformers, DeepSpeed, LaTeX, Weights &amp; Biases</span>
+          </div>
+        
+          <div style="margin-bottom:10px;font-size:13.5px">
+            <strong style="color:var(--text)">后端与系统：</strong>
+            <span style="color:var(--text-secondary)">Linux, Git, Docker, MySQL, Redis, Node.js, HTTP/gRPC</span>
+          </div>
+        
+          <div style="margin-bottom:10px;font-size:13.5px">
+            <strong style="color:var(--text)">探索方向：</strong>
+            <span style="color:var(--text-secondary)">AI Agent (MCP / Eval / Memory), AI Infra (vLLM / Triton / Distributed Training)</span>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px">
+          半岛铁盒 · Pig-headed
+        </div>
+        <div style="margin-bottom:10px">Keep building, keep writing, keep capturing the light.</div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span id="backend-status-pill" class="badge badge-neutral">○ Static GitHub Pages Mode</span>
+          <span style="font-family:var(--font-mono);font-size:12px">
+            总访问 <strong id="site-view-count">--</strong>
+          </span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+        <div class="footer-links">
+          <a href="/about/">关于 & 留言板</a>
+          <a href="/friends/">友情链接</a>
+          <a href="/labs/">互动实验田</a>
+          <a href="/2027/" target="_blank">✦ 2027 冬夜来信</a>
+          <a href="/atom.xml">RSS</a>
+          <a href="http://localhost:4100/studio" target="_blank" title="本地运行 npm run dev 时可用">本地 Studio</a>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:12px">
+          © 2025–2026 半岛铁盒 · Powered by Hexo + Atelier
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- Cmd+K Spotlight Command Palette -->
+  <div class="cmd-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="cmd-box">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted)">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="搜索文章、科研论文、项目、照片或页面..." autocomplete="off" />
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- QR Code Share Modal -->
+  <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="qr-title" style="font-family:var(--font-serif);margin:0 0 6px">微信扫码打开</h3>
+      <p style="font-size:12.5px;color:var(--text-muted);margin:0">打开微信扫一扫，即可在手机端直接体验</p>
+      <div class="qr-stage" id="qr-stage"></div>
+      <div id="qr-url-display" style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);word-break:break-all;margin-bottom:14px"></div>
+      <button type="button" class="btn btn-primary btn-sm" id="qr-close-btn">关闭</button>
+    </div>
+  </div>
+
+  <script src="/js/qrcode.js"></script>
+  <script src="/js/atelier.js"></script>
+</body>
+</html>
