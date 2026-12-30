@@ -482,6 +482,20 @@
       background: linear-gradient(135deg, rgba(243, 217, 177, 0.34), rgba(184, 212, 244, 0.3));
     }
 
+    .primary-glow-btn.celebrating {
+      border-color: rgba(255, 224, 150, 0.92);
+      background: linear-gradient(135deg, rgba(255, 206, 118, 0.36), rgba(255, 134, 92, 0.28), rgba(128, 198, 255, 0.32));
+      box-shadow:
+        0 0 26px rgba(255, 205, 112, 0.45),
+        0 0 54px rgba(255, 154, 98, 0.24);
+      animation: galaBtnPulse 1.1s ease-in-out infinite;
+    }
+
+    @keyframes galaBtnPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
     .sky-tap-hint {
       font-size: 12px;
       color: rgba(245, 236, 226, 0.48);
@@ -1556,6 +1570,49 @@
         });
       }
 
+      playFireworkBurst(power = 1) {
+        if (!this.isPlaying || !this.ctx) return;
+        try {
+          if (this.ctx.state === "suspended") this.ctx.resume();
+          const now = this.ctx.currentTime;
+
+          // 柔和低频礼花远空回响
+          const thumpOsc = this.ctx.createOscillator();
+          const thumpGain = this.ctx.createGain();
+          thumpOsc.type = "sine";
+          thumpOsc.frequency.setValueAtTime(118 + Math.random() * 24, now);
+          thumpOsc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
+          thumpGain.gain.setValueAtTime(0.0001, now);
+          thumpGain.gain.linearRampToValueAtTime(0.11 * power, now + 0.015);
+          thumpGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.32);
+          thumpOsc.connect(thumpGain);
+          thumpGain.connect(this.masterGain);
+          thumpOsc.start(now);
+          thumpOsc.stop(now + 0.35);
+
+          // 轻盈星尘高频绽放音
+          const bufLen = Math.floor(this.ctx.sampleRate * 0.22);
+          const noiseBuf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+          const data = noiseBuf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufLen, 2.2);
+          }
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = noiseBuf;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 1900 + Math.random() * 900;
+          bp.Q.value = 1.4;
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(0.075 * power, now);
+          nGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.22);
+          noise.connect(bp);
+          bp.connect(nGain);
+          nGain.connect(this.masterGain);
+          noise.start(now);
+        } catch (e) {}
+      }
+
       start() {
         if (!this.ensureContext()) return;
         if (this.isPlaying) return;
@@ -1607,10 +1664,12 @@
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const FIREWORK_PALETTES = [
-      ["#fff8eb", "#f5d7a3", "#e7bc79", "#ffffff"], // 香槟流金
-      ["#eef6ff", "#a9d2fc", "#7db4f5", "#fff8eb"], // 星河冰蓝
-      ["#f3f0ff", "#c7bbf7", "#e8d5b5", "#ffffff"], // 暮色星紫
-      ["#eefdf7", "#a8ebd4", "#f5dfb5", "#ffffff"]  // 晨曦翡翠与暖金
+      ["#fffdf4", "#ffe38e", "#ffb838", "#ff7e29"], // 盛世赤金（热烈喜庆）
+      ["#ffffff", "#ffdf8c", "#ff6b4a", "#ff3b5c"], // 岁朝绯红与流金
+      ["#ffffff", "#9ef3ff", "#38c6ff", "#6e8bff"], // 璀璨星河电光蓝
+      ["#fff9f0", "#ffd56b", "#b685ff", "#64d8ff"], // 虹彩流光
+      ["#ffffff", "#a8ffdf", "#3ee6b5", "#ffe082"], // 翡翠极光与暖金
+      ["#fffaf0", "#ffe8a3", "#f6c15c", "#ffffff"]  // 锦冠鎏金瀑布
     ];
 
     const stars = [];
@@ -1618,6 +1677,8 @@
     const meteors = [];
     const rockets = [];
     const sparks = [];
+    const burstFlashes = [];
+    const shockwaves = [];
     const lanterns = [];
 
     function resizeCanvas() {
@@ -1680,14 +1741,16 @@
     }
 
     function launchFirework(targetX, targetY, options = {}) {
-      // 移动端控制粒子上限，保证微信低中端安卓机同样丝滑 60fps
-      if (sparks.length > (isMobile ? 260 : 480)) return;
+      // 盛典模式下放宽粒子预算，同时保证微信手机端流畅 60fps
+      const maxSparks = options.force ? (isMobile ? 960 : 1850) : (isMobile ? 480 : 920);
+      if (sparks.length > maxSparks) return;
 
-      const startX = options.startX !== undefined ? options.startX : (targetX + (Math.random() - 0.5) * 60);
+      const startX = options.startX !== undefined ? options.startX : (targetX + (Math.random() - 0.5) * 84);
       const startY = viewH + 10;
       const dx = targetX - startX;
       const dy = targetY - startY;
-      const frames = 36 + Math.random() * 8;
+      const frames = (options.fast ? 26 : 33) + Math.random() * 8;
+      const shapes = ["chrysanthemum", "willow", "crackle", "palm", "star"];
 
       rockets.push({
         x: startX,
@@ -1697,18 +1760,68 @@
         targetY,
         trail: [],
         palette: options.palette || FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)],
-        shape: options.shape || (Math.random() < 0.28 ? "star" : (Math.random() < 0.4 ? "crown" : "willow"))
+        shape: options.shape || shapes[Math.floor(Math.random() * shapes.length)],
+        scale: options.scale || 1,
+        sound: options.sound !== false
       });
     }
 
-    function explodeFirework(x, y, palette, shape) {
+    function spawnCrackles(x, y, palette) {
+      const n = isMobile ? 5 : 8;
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = Math.random() * 1.9 + 0.65;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd,
+          drag: 0.93,
+          gravity: 0.032,
+          alpha: 1,
+          decay: 0.026 + Math.random() * 0.015,
+          size: Math.random() * 1.2 + 0.8,
+          color: i % 2 === 0 ? "#ffffff" : palette[i % palette.length],
+          trail: [],
+          maxTrail: 3,
+          twinkle: true,
+          subBurst: false
+        });
+      }
+    }
+
+    function explodeFirework(x, y, palette, shape, scale = 1, playSound = true) {
+      // 绽放瞬间照亮夜空的光晕与柔光扩散环
+      burstFlashes.push({
+        x,
+        y,
+        r: (isMobile ? 95 : 150) * scale,
+        color: palette[1] || "#ffe38e",
+        alpha: Math.min(0.42, 0.28 * scale),
+        decay: 0.024
+      });
+      shockwaves.push({
+        x,
+        y,
+        r: 8,
+        maxR: (isMobile ? 76 : 122) * scale,
+        color: palette[0] || "#ffffff",
+        alpha: 0.45
+      });
+
+      if (playSound) {
+        musicBox.playFireworkBurst(Math.min(1.25, scale));
+      }
+
+      const speedScale = (isMobile ? 0.88 : 1.12) * scale;
+
+      // 1. 耀金五角星芒 + 璀璨内环
       if (shape === "star") {
-        // 五角星芒烟火（大气璀璨，无暧昧元素）
         const points = 5;
-        const perEdge = isMobile ? 10 : 14;
-        const outerR = isMobile ? 3.1 : 4.2;
-        const innerR = outerR * 0.44;
-        const rot = -Math.PI / 2 + (Math.random() - 0.5) * 0.25;
+        const perEdge = isMobile ? 11 : 16;
+        const outerR = (isMobile ? 3.8 : 5.2) * scale;
+        const innerR = outerR * 0.43;
+        const rot = -Math.PI / 2 + (Math.random() - 0.5) * 0.22;
         const verts = [];
         for (let k = 0; k < points * 2; k++) {
           const r = k % 2 === 0 ? outerR : innerR;
@@ -1720,48 +1833,174 @@
           const b = verts[(k + 1) % verts.length];
           for (let j = 0; j < perEdge; j++) {
             const t = j / perEdge;
-            const jitter = 0.94 + Math.random() * 0.12;
+            const jitter = 0.95 + Math.random() * 0.1;
             sparks.push({
               x,
               y,
               vx: (a.x + (b.x - a.x) * t) * jitter,
               vy: (a.y + (b.y - a.y) * t) * jitter,
-              drag: 0.962,
-              gravity: 0.025,
+              drag: 0.964,
+              gravity: 0.026,
               alpha: 1,
-              decay: 0.011 + Math.random() * 0.006,
-              size: Math.random() * 1.45 + 0.95,
+              decay: 0.01 + Math.random() * 0.006,
+              size: Math.random() * 1.6 + 1.15,
               color: palette[(k + j) % palette.length],
               trail: [],
-              twinkle: true
+              maxTrail: isMobile ? 5 : 7,
+              twinkle: true,
+              subBurst: false
+            });
+          }
+        }
+        // 星芒内部礼花核心
+        const coreCount = isMobile ? 22 : 34;
+        for (let i = 0; i < coreCount; i++) {
+          const angle = (Math.PI * 2 * i) / coreCount;
+          const spd = (1.3 + Math.random() * 1.4) * speedScale;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd,
+            drag: 0.955,
+            gravity: 0.028,
+            alpha: 1,
+            decay: 0.016 + Math.random() * 0.008,
+            size: Math.random() * 1.3 + 0.9,
+            color: "#ffffff",
+            trail: [],
+            maxTrail: 4,
+            twinkle: true,
+            subBurst: false
+          });
+        }
+        return;
+      }
+
+      // 2. 锦冠金柳瀑布（长尾流金缓慢垂落）
+      if (shape === "willow") {
+        const count = Math.round((isMobile ? 64 : 104) * Math.min(1.25, scale));
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08;
+          const layer = i % 3 === 0 ? 0.65 : 1;
+          const spd = (Math.random() * 2.8 + 2.4) * speedScale * layer;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd - 0.35,
+            drag: 0.972,
+            gravity: 0.052,
+            alpha: 1,
+            decay: 0.0075 + Math.random() * 0.0045,
+            size: Math.random() * 1.6 + 1.0,
+            color: i % 4 === 0 ? "#ffffff" : (i % 2 === 0 ? "#ffe38e" : palette[i % palette.length]),
+            trail: [],
+            maxTrail: isMobile ? 8 : 11,
+            twinkle: true,
+            subBurst: false
+          });
+        }
+        return;
+      }
+
+      // 3. 炽金棕榈彗星（粗壮亮丽抛射流光柱 + 满天闪烁花蕊）
+      if (shape === "palm") {
+        const arms = isMobile ? 10 : 14;
+        for (let i = 0; i < arms; i++) {
+          const baseAngle = (Math.PI * 2 * i) / arms + (Math.random() - 0.5) * 0.12;
+          for (let k = 0; k < 5; k++) {
+            const spd = (2.1 + k * 0.72) * speedScale;
+            sparks.push({
+              x,
+              y,
+              vx: Math.cos(baseAngle) * spd,
+              vy: Math.sin(baseAngle) * spd,
+              drag: 0.966,
+              gravity: 0.044,
+              alpha: 1,
+              decay: 0.0095 + k * 0.0012,
+              size: 1.3 + k * 0.32,
+              color: k === 4 ? "#ffffff" : palette[k % palette.length],
+              trail: [],
+              maxTrail: isMobile ? 7 : 10,
+              twinkle: true,
+              subBurst: k === 4
             });
           }
         }
         return;
       }
 
-      const count = isMobile ? (shape === "crown" ? 58 : 48) : (shape === "crown" ? 84 : 70);
-      const speedScale = isMobile ? 0.82 : 1;
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
-        const isInner = shape === "crown" && i % 2 === 0;
-        const speed = (isInner
-          ? Math.random() * 1.6 + 1.3
-          : Math.random() * 3.5 + 1.9) * speedScale;
+      // 4. 千星劈啪礼花（外层二次炸裂星尘）
+      if (shape === "crackle") {
+        const count = Math.round((isMobile ? 46 : 72) * Math.min(1.2, scale));
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const spd = (Math.random() * 3.1 + 2.3) * speedScale;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd,
+            drag: 0.962,
+            gravity: 0.036,
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.006,
+            size: Math.random() * 1.65 + 1.05,
+            color: palette[i % palette.length],
+            trail: [],
+            maxTrail: isMobile ? 5 : 7,
+            twinkle: true,
+            subBurst: i % (isMobile ? 4 : 3) === 0,
+            subPalette: palette
+          });
+        }
+        return;
+      }
 
+      // 5. 双层华彩菊花弹（chrysanthemum / crown）：饱满外环 + 亮色内环
+      const outerCount = Math.round((isMobile ? 64 : 100) * Math.min(1.25, scale));
+      const innerPalette = FIREWORK_PALETTES[(FIREWORK_PALETTES.indexOf(palette) + 2) % FIREWORK_PALETTES.length];
+      for (let i = 0; i < outerCount; i++) {
+        const angle = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.07;
+        const speed = (Math.random() * 2.1 + 3.1) * speedScale;
         sparks.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           drag: 0.968,
-          gravity: 0.036,
+          gravity: 0.038,
           alpha: 1,
-          decay: 0.011 + Math.random() * 0.008,
-          size: Math.random() * 1.6 + 0.85,
-          color: palette[Math.floor(Math.random() * palette.length)],
+          decay: 0.0105 + Math.random() * 0.006,
+          size: Math.random() * 1.7 + 1.0,
+          color: palette[i % palette.length],
           trail: [],
-          twinkle: Math.random() > 0.35
+          maxTrail: isMobile ? 6 : 9,
+          twinkle: Math.random() > 0.25,
+          subBurst: false
+        });
+      }
+      const innerCount = Math.round(outerCount * 0.48);
+      for (let i = 0; i < innerCount; i++) {
+        const angle = (Math.PI * 2 * i) / innerCount;
+        const speed = (Math.random() * 1.1 + 1.65) * speedScale;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          drag: 0.96,
+          gravity: 0.03,
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.006,
+          size: Math.random() * 1.45 + 0.95,
+          color: innerPalette[i % innerPalette.length],
+          trail: [],
+          maxTrail: isMobile ? 4 : 6,
+          twinkle: true,
+          subBurst: false
         });
       }
     }
@@ -1804,21 +2043,65 @@
       });
     }
 
-    function launchFireworkShow() {
-      const sequence = [
-        { delay: 0, xRatio: 0.24, yRatio: 0.27, shape: "willow", palette: FIREWORK_PALETTES[0] },
-        { delay: 300, xRatio: 0.76, yRatio: 0.25, shape: "crown", palette: FIREWORK_PALETTES[1] },
-        { delay: 680, xRatio: 0.50, yRatio: 0.20, shape: "star", palette: FIREWORK_PALETTES[0] },
-        { delay: 1120, xRatio: 0.32, yRatio: 0.24, shape: "crown", palette: FIREWORK_PALETTES[2] },
-        { delay: 1460, xRatio: 0.68, yRatio: 0.22, shape: "willow", palette: FIREWORK_PALETTES[3] },
-        { delay: 1860, xRatio: 0.50, yRatio: 0.19, shape: "star", palette: FIREWORK_PALETTES[1] }
-      ];
+    let showUiTimer = null;
+    function launchFireworkShow(mode = "grand") {
+      // 三幕式盛大跨年烟火秀（扇形齐射序曲 -> 华彩星爆 -> 漫天锦冠压轴）
+      const sequence = mode === "opening"
+        ? [
+            { delay: 0,    xRatio: 0.22, yRatio: 0.27, startXRatio: 0.45, shape: "chrysanthemum", palette: FIREWORK_PALETTES[0], scale: 1.05, fast: true },
+            { delay: 140,  xRatio: 0.78, yRatio: 0.25, startXRatio: 0.55, shape: "chrysanthemum", palette: FIREWORK_PALETTES[2], scale: 1.05, fast: true },
+            { delay: 360,  xRatio: 0.50, yRatio: 0.19, startXRatio: 0.50, shape: "star",          palette: FIREWORK_PALETTES[0], scale: 1.18, fast: true },
+            { delay: 780,  xRatio: 0.30, yRatio: 0.22, startXRatio: 0.36, shape: "crackle",       palette: FIREWORK_PALETTES[1], scale: 1.05 },
+            { delay: 960,  xRatio: 0.70, yRatio: 0.22, startXRatio: 0.64, shape: "palm",          palette: FIREWORK_PALETTES[4], scale: 1.05 },
+            { delay: 1380, xRatio: 0.50, yRatio: 0.20, startXRatio: 0.50, shape: "willow",        palette: FIREWORK_PALETTES[5], scale: 1.25 }
+          ]
+        : [
+            // 第一幕：底部扇形五连齐射（0 - 520ms）
+            { delay: 0,    xRatio: 0.16, yRatio: 0.30, startXRatio: 0.50, shape: "chrysanthemum", palette: FIREWORK_PALETTES[0], scale: 1.05, fast: true },
+            { delay: 110,  xRatio: 0.33, yRatio: 0.22, startXRatio: 0.50, shape: "palm",          palette: FIREWORK_PALETTES[1], scale: 1.08, fast: true },
+            { delay: 220,  xRatio: 0.50, yRatio: 0.17, startXRatio: 0.50, shape: "star",          palette: FIREWORK_PALETTES[0], scale: 1.22, fast: true },
+            { delay: 330,  xRatio: 0.67, yRatio: 0.22, startXRatio: 0.50, shape: "palm",          palette: FIREWORK_PALETTES[2], scale: 1.08, fast: true },
+            { delay: 440,  xRatio: 0.84, yRatio: 0.30, startXRatio: 0.50, shape: "chrysanthemum", palette: FIREWORK_PALETTES[4], scale: 1.05, fast: true },
+
+            // 第二幕：双层华彩与千星劈啪高潮（980 - 2200ms）
+            { delay: 980,  xRatio: 0.24, yRatio: 0.21, startXRatio: 0.28, shape: "crackle",       palette: FIREWORK_PALETTES[1], scale: 1.12 },
+            { delay: 1120, xRatio: 0.76, yRatio: 0.21, startXRatio: 0.72, shape: "crackle",       palette: FIREWORK_PALETTES[3], scale: 1.12 },
+            { delay: 1460, xRatio: 0.40, yRatio: 0.26, startXRatio: 0.42, shape: "chrysanthemum", palette: FIREWORK_PALETTES[2], scale: 1.15 },
+            { delay: 1620, xRatio: 0.62, yRatio: 0.24, startXRatio: 0.58, shape: "chrysanthemum", palette: FIREWORK_PALETTES[0], scale: 1.15 },
+            { delay: 1960, xRatio: 0.18, yRatio: 0.24, startXRatio: 0.24, shape: "willow",        palette: FIREWORK_PALETTES[5], scale: 1.10 },
+            { delay: 2080, xRatio: 0.82, yRatio: 0.24, startXRatio: 0.76, shape: "willow",        palette: FIREWORK_PALETTES[5], scale: 1.10 },
+
+            // 第三幕：2027 漫天锦冠压轴齐放（2550 - 3450ms）
+            { delay: 2550, xRatio: 0.28, yRatio: 0.19, startXRatio: 0.34, shape: "star",          palette: FIREWORK_PALETTES[2], scale: 1.15, fast: true },
+            { delay: 2550, xRatio: 0.72, yRatio: 0.19, startXRatio: 0.66, shape: "star",          palette: FIREWORK_PALETTES[1], scale: 1.15, fast: true },
+            { delay: 2920, xRatio: 0.50, yRatio: 0.16, startXRatio: 0.50, shape: "chrysanthemum", palette: FIREWORK_PALETTES[3], scale: 1.32, fast: true },
+            { delay: 3060, xRatio: 0.36, yRatio: 0.25, startXRatio: 0.40, shape: "crackle",       palette: FIREWORK_PALETTES[0], scale: 1.14, fast: true },
+            { delay: 3060, xRatio: 0.64, yRatio: 0.25, startXRatio: 0.60, shape: "crackle",       palette: FIREWORK_PALETTES[4], scale: 1.14, fast: true },
+            { delay: 3380, xRatio: 0.50, yRatio: 0.20, startXRatio: 0.50, shape: "willow",        palette: FIREWORK_PALETTES[5], scale: 1.38, fast: true }
+          ];
+
+      // 按钮热烈反馈动效
+      const heroBtn = document.getElementById("hero-firework-btn");
+      if (heroBtn && mode === "grand") {
+        const span = heroBtn.querySelector("span");
+        heroBtn.classList.add("celebrating");
+        if (span) span.textContent = "🎆 2027 新岁烟火盛放中...";
+        clearTimeout(showUiTimer);
+        showUiTimer = setTimeout(() => {
+          heroBtn.classList.remove("celebrating");
+          if (span) span.textContent = "✨ 点亮 2027 新岁烟火";
+        }, 4200);
+      }
 
       sequence.forEach((item) => {
         setTimeout(() => {
           launchFirework(viewW * item.xRatio, viewH * item.yRatio, {
+            startX: item.startXRatio !== undefined ? viewW * item.startXRatio : undefined,
             shape: item.shape,
-            palette: item.palette
+            palette: item.palette,
+            scale: item.scale || 1,
+            fast: Boolean(item.fast),
+            force: true
           });
         }, item.delay);
       });
@@ -1952,38 +2235,106 @@
         }
       }
 
-      // 4. 礼花弹与粒子
+      // 4. 礼花弹、绽放夜空柔光、扩散光环与绚丽粒子
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
 
+      // 4a. 绽放瞬间夜空辉光
+      for (let i = burstFlashes.length - 1; i >= 0; i--) {
+        const fl = burstFlashes[i];
+        fl.alpha -= fl.decay * dt;
+        if (fl.alpha <= 0) {
+          burstFlashes.splice(i, 1);
+          continue;
+        }
+        const grad = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.r);
+        grad.addColorStop(0, fl.color);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.globalAlpha = fl.alpha;
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4b. 绽放扩散光环
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.r += (sw.maxR - sw.r) * 0.14 * dt + 1.2 * dt;
+        sw.alpha -= 0.022 * dt;
+        if (sw.alpha <= 0 || sw.r >= sw.maxR) {
+          shockwaves.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = sw.alpha;
+        ctx.strokeStyle = sw.color;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // 4c. 升空礼花弹（炽亮彗头 + 金粉尾迹）
       for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.trail.push({ x: r.x, y: r.y });
-        if (r.trail.length > 7) r.trail.shift();
+        if (r.trail.length > 10) r.trail.shift();
 
         r.x += r.vx * dt;
         r.y += r.vy * dt;
         r.vy += 0.02 * dt;
 
-        for (let t = 0; t < r.trail.length; t++) {
-          const pt = r.trail[t];
-          ctx.globalAlpha = (t / r.trail.length) * 0.55;
-          ctx.fillStyle = "#f5d9ad";
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 1.4, 0, Math.PI * 2);
-          ctx.fill();
+        // 升空时偶发细碎尾焰金星
+        if (Math.random() < 0.45 && sparks.length < (isMobile ? 960 : 1850)) {
+          sparks.push({
+            x: r.x + (Math.random() - 0.5) * 2,
+            y: r.y + (Math.random() - 0.5) * 2,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: Math.random() * 0.7 + 0.3,
+            drag: 0.94,
+            gravity: 0.025,
+            alpha: 0.75,
+            decay: 0.055,
+            size: 1.0,
+            color: "#ffe6a6",
+            trail: [],
+            maxTrail: 2,
+            twinkle: false,
+            subBurst: false
+          });
         }
 
+        if (r.trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(r.trail[0].x, r.trail[0].y);
+          for (let t = 1; t < r.trail.length; t++) {
+            ctx.lineTo(r.trail[t].x, r.trail[t].y);
+          }
+          ctx.strokeStyle = "#ffe29a";
+          ctx.globalAlpha = 0.68;
+          ctx.lineWidth = 2.0;
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = 0.98;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+
         if (r.y <= r.targetY || r.vy >= 0) {
-          explodeFirework(r.x, r.y, r.palette, r.shape);
+          explodeFirework(r.x, r.y, r.palette, r.shape, r.scale || 1, r.sound);
           rockets.splice(i, 1);
         }
       }
 
+      // 4d. 绽放粒子与二次星爆
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
         sp.trail.push({ x: sp.x, y: sp.y });
-        if (sp.trail.length > (isMobile ? 4 : 5)) sp.trail.shift();
+        const trailCap = sp.maxTrail || (isMobile ? 5 : 7);
+        if (sp.trail.length > trailCap) sp.trail.shift();
 
         const dragFactor = Math.pow(sp.drag, dt);
         sp.vx *= dragFactor;
@@ -1993,12 +2344,15 @@
         sp.alpha -= sp.decay * dt;
 
         if (sp.alpha <= 0) {
+          if (sp.subBurst && sparks.length < (isMobile ? 900 : 1750)) {
+            spawnCrackles(sp.x, sp.y, sp.subPalette || FIREWORK_PALETTES[0]);
+          }
           sparks.splice(i, 1);
           continue;
         }
 
-        const flickerAlpha = sp.twinkle && sp.alpha < 0.55 && Math.random() < 0.28
-          ? sp.alpha * 0.35
+        const flickerAlpha = sp.twinkle && sp.alpha < 0.62 && Math.random() < 0.34
+          ? sp.alpha * 0.28
           : sp.alpha;
 
         if (sp.trail.length > 1) {
@@ -2008,14 +2362,21 @@
             ctx.lineTo(sp.trail[t].x, sp.trail[t].y);
           }
           ctx.strokeStyle = sp.color;
-          ctx.globalAlpha = flickerAlpha * 0.46;
-          ctx.lineWidth = sp.size * 0.85;
+          ctx.globalAlpha = flickerAlpha * 0.56;
+          ctx.lineWidth = sp.size * 0.92;
           ctx.lineCap = "round";
           ctx.stroke();
         }
 
-        ctx.globalAlpha = flickerAlpha;
+        // 炽亮外晕 + 白炽星核
+        ctx.globalAlpha = flickerAlpha * 0.34;
         ctx.fillStyle = sp.color;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * 2.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = flickerAlpha;
+        ctx.fillStyle = sp.alpha > 0.72 ? "#ffffff" : sp.color;
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
         ctx.fill();
@@ -2137,7 +2498,7 @@
         envelopeScreen.classList.add("opened");
         musicBox.start();
         updateMusicButtonUI(true);
-        setTimeout(() => launchFireworkShow(), 240);
+        setTimeout(() => launchFireworkShow("opening"), 240);
       });
 
       // 2. 音乐开关
@@ -2157,9 +2518,9 @@
         }
       });
 
-      // 3. 漫天烟火按钮
-      finaleBtn.addEventListener("click", () => launchFireworkShow());
-      heroFireworkBtn.addEventListener("click", () => launchFireworkShow());
+      // 3. 漫天烟火按钮（触发三幕式盛大跨年烟火秀）
+      finaleBtn.addEventListener("click", () => launchFireworkShow("grand"));
+      heroFireworkBtn.addEventListener("click", () => launchFireworkShow("grand"));
 
       // 4. 轻触空白夜空绽放烟火（精准区分微信上下滑动与轻触点按）
       let touchOrigin = null;
