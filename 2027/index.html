@@ -9,10 +9,10 @@
   <meta name="theme-color" content="#0b0c18" />
 
   <!-- 微信链接分享卡片元信息 -->
-  <title>2027 元旦快乐 · 新岁星河贺卡</title>
-  <meta name="description" content="岁序更新，一份寄往 2027 的新年电子贺卡，轻触启封，查收新岁烟火与上上签。" />
-  <meta property="og:title" content="2027 元旦快乐 · 新岁星河贺卡" />
-  <meta property="og:description" content="愿 2027 岁序更新，平安顺遂，所愿皆成真。轻触启封查收新年烟火与 2027 上上签。" />
+  <title>2027 元旦快乐 · 丁未羊年新岁星河贺卡</title>
+  <meta name="description" content="岁序更新，丁未羊年将至！一份寄往 2027 的新年电子贺卡，轻触启封，查收三阳开泰烟火与羊年上上签。" />
+  <meta property="og:title" content="2027 元旦快乐 · 丁未羊年新岁星河贺卡" />
+  <meta property="og:description" content="愿 2027 丁未羊年三阳开泰、喜气洋洋、所愿皆成真。轻触启封查收盛大烟火与羊年上上签。" />
   <meta property="og:type" content="website" />
 
   <style>
@@ -398,6 +398,22 @@
       filter: drop-shadow(0 6px 26px rgba(243, 217, 177, 0.24));
       margin: 2px 0 12px;
       user-select: none;
+    }
+
+    .hero-zodiac-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 217, 177, 0.36);
+      background: rgba(243, 217, 177, 0.1);
+      color: var(--champagne);
+      font-family: var(--serif-cn);
+      font-size: 12.5px;
+      letter-spacing: 0.2em;
+      padding-left: calc(14px + 0.1em);
+      margin-bottom: 14px;
     }
 
     .greeting-headline {
@@ -1106,14 +1122,33 @@
   <!-- 序幕：冬夜信封启封仪式 -->
   <div class="envelope-screen no-firework" id="envelope-screen">
     <div class="invitation-card">
-      <div class="invite-overline">New Year Card · 2026 → 2027</div>
-      <svg class="moon-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4">
-        <path d="M41.5 13.5C31.8 15.2 24.5 23.6 24.5 33.8C24.5 45.2 33.7 54.4 45.1 54.4C47.8 54.4 50.4 53.9 52.7 52.9C48.5 57.6 42.3 60.5 35.5 60.5C22.8 60.5 12.5 50.2 12.5 37.5C12.5 23.6 24.8 12.8 41.5 13.5Z" />
-        <path d="M46 18L47.6 22.4L52 24L47.6 25.6L46 30L44.4 25.6L40 24L44.4 22.4L46 18Z" fill="currentColor" stroke="none" />
-        <circle cx="37" cy="11" r="1.3" fill="currentColor" stroke="none" />
+      <div class="invite-overline">Year of the Goat · 2026 → 2027</div>
+      <!-- 精致线条星月瑞羊徽章 -->
+      <svg class="moon-emblem" style="width:68px;height:68px" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 外环祥云星轨 -->
+        <circle cx="40" cy="40" r="35" stroke-dasharray="2.5 5" opacity="0.45" />
+        <!-- 可爱优雅线条瑞羊（卷角 + 蓬松云朵身） -->
+        <path d="M29 31 C22 28, 19 35, 24 38 C26 39, 28 37, 27 35" />
+        <path d="M51 31 C58 28, 61 35, 56 38 C54 39, 52 37, 53 35" />
+        <!-- 云朵绒毛额头与身体轮廓 -->
+        <path d="M31 30 C32 25, 37 24, 40 26 C43 24, 48 25, 49 30" />
+        <path d="M28 33 C26 36, 26 42, 30 46 C33 50, 36 52, 40 52 C44 52, 47 50, 50 46 C54 42, 54 36, 52 33" />
+        <!-- 耳朵 -->
+        <path d="M28 38 C23 39, 22 43, 27 44" />
+        <path d="M52 38 C57 39, 58 43, 53 44" />
+        <!-- 笑眼与微笑 -->
+        <circle cx="35.5" cy="40" r="1.2" fill="currentColor" stroke="none" />
+        <circle cx="44.5" cy="40" r="1.2" fill="currentColor" stroke="none" />
+        <path d="M38 45 Q40 47.2 42 45" />
+        <!-- 脚下祥云 -->
+        <path d="M24 58 Q30 53 36 57 Q40 54 45 57 Q51 53 56 58" opacity="0.72" />
+        <!-- 点缀星芒 -->
+        <path d="M40 10 L41.3 13.7 L45 15 L41.3 16.3 L40 20 L38.7 16.3 L35 15 L38.7 13.7 Z" fill="currentColor" stroke="none" />
+        <circle cx="21" cy="21" r="1.3" fill="currentColor" stroke="none" />
+        <circle cx="60" cy="22" r="1.2" fill="currentColor" stroke="none" />
       </svg>
-      <h1 class="invite-title" id="invite-title">有一份寄往 2027 的新年贺卡</h1>
-      <p class="invite-sub">辞旧迎新，送你一份 2027 新年祝福<br />打开手机声音，伴随冬夜八音盒一起拆封</p>
+      <h1 class="invite-title" id="invite-title">有一份寄往 2027 的羊年贺卡</h1>
+      <p class="invite-sub">辞旧迎新，丁未羊年将至 · 送你一份新年祝福<br />打开手机声音，伴随冬夜八音盒一起拆封</p>
       <button class="wax-seal-btn" id="open-letter-btn" type="button" aria-label="轻触启封">
         <svg class="wax-seal-icon" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" />
@@ -1127,7 +1162,7 @@
   <header class="top-bar no-firework">
     <div class="brand-pill">
       <span class="brand-dot"></span>
-      <span>2027 · NEW YEAR</span>
+      <span>2027 · 丁未羊年</span>
     </div>
     <div class="top-actions">
       <button class="icon-btn" id="finale-btn" type="button" title="绽放漫天烟火" aria-label="绽放漫天烟火">
@@ -1157,27 +1192,28 @@
           <path d="M200 6 L203 14 L211 17 L203 20 L200 28 L197 20 L189 17 L197 14 Z" fill="rgba(243,217,177,0.58)" />
           <path d="M200 372 L202 378 L208 380 L202 382 L200 388 L198 382 L192 380 L198 378 Z" fill="rgba(244,194,208,0.58)" />
         </svg>
-        <p class="hero-overline">Happy New Year's Day</p>
+        <p class="hero-overline">Happy 2027 · Year of the Goat</p>
         <div class="year-display">2027</div>
         <h2 class="greeting-headline">
           <span class="greeting-line"></span>
           <span>元旦快乐</span>
           <span class="greeting-line"></span>
         </h2>
+        <div class="hero-zodiac-seal">✦ 丁未羊年 · 三阳开泰 ✦</div>
       </div>
 
       <p class="hero-poem" id="hero-poem">
-        岁序更替 · 华章日新<br />
-        愿 2027 平安顺遂 · 所行皆坦途 · 所愿皆成真
+        岁序更替 · 喜气洋洋<br />
+        愿 2027 三阳开泰 · 所行皆坦途 · 所愿皆成真
       </p>
 
       <div class="time-capsule" id="time-capsule">
-        <span>✦ 正在校准 2027 新岁星历...</span>
+        <span>✦ 正在校准 2027 丁未星历...</span>
       </div>
 
       <div class="hero-cta-group no-firework">
         <button class="primary-glow-btn" id="hero-firework-btn" type="button">
-          <span>✨ 点亮 2027 新岁烟火</span>
+          <span>✨ 点亮 2027 羊年新岁烟火</span>
         </button>
         <span class="sky-tap-hint">轻触屏幕夜空空白处，随时点亮指尖烟火</span>
       </div>
@@ -1193,30 +1229,34 @@
     <!-- 第二幕：新年祝福小笺 -->
     <section class="chapter" id="letter-chapter">
       <div class="section-header">
-        <p class="section-overline">New Year Wishes</p>
-        <h3 class="section-title">新岁小笺</h3>
-        <p class="section-desc">翻过旧岁最后一页，送上一份真诚的新年祝福</p>
+        <p class="section-overline">New Year Wishes · Dingwei 2027</p>
+        <h3 class="section-title">丁未新岁小笺</h3>
+        <p class="section-desc">翻过旧岁最后一页，送上一份真诚的羊年祝福</p>
       </div>
 
       <article class="letter-paper no-firework">
-        <svg class="letter-stamp" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.2">
-          <circle cx="40" cy="40" r="34" stroke-dasharray="2 4" />
-          <path d="M40 18 C46 28, 56 28, 52 40 C58 48, 48 58, 40 52 C32 58, 22 48, 28 40 C24 28, 34 28, 40 18 Z" />
-          <circle cx="40" cy="40" r="5" />
+        <!-- 丁未羊年篆意圆形印章水印 -->
+        <svg class="letter-stamp" style="width:66px;height:66px;opacity:0.26" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="40" cy="40" r="35" stroke-dasharray="2.5 4" />
+          <circle cx="40" cy="40" r="29" opacity="0.6" />
+          <path d="M29 33 C23 30, 21 36, 25 38" />
+          <path d="M51 33 C57 30, 59 36, 55 38" />
+          <path d="M32 32 C34 27, 46 27, 48 32 C51 36, 49 46, 40 48 C31 46, 29 36, 32 32 Z" />
+          <text x="40" y="61" text-anchor="middle" fill="currentColor" stroke="none" font-size="10" font-family="Songti SC, serif" letter-spacing="3">丁未羊</text>
         </svg>
 
         <div class="letter-salutation" id="letter-salutation">见字如晤：</div>
         <div class="letter-body" id="letter-body"></div>
-        <div class="letter-signoff" id="letter-signoff">2027.01.01 · 顺颂时祺</div>
+        <div class="letter-signoff" id="letter-signoff">2027.01.01 · 丁未新岁 · 顺颂时祺</div>
       </article>
     </section>
 
-    <!-- 第三幕：2027 专属上上签 -->
+    <!-- 第三幕：2027 羊年专属上上签 -->
     <section class="chapter" id="fortune-chapter">
       <div class="section-header">
-        <p class="section-overline">New Year Oracle · 2027</p>
-        <h3 class="section-title">抽取你的 2027 上上签</h3>
-        <p class="section-desc">左右滑动选卡，轻触翻开查收 2027 的新年好运签</p>
+        <p class="section-overline">Year of the Goat Oracle · 2027</p>
+        <h3 class="section-title">抽取你的 2027 羊年上上签</h3>
+        <p class="section-desc">左右滑动选卡，轻触翻开查收丁未年的好运剧透</p>
       </div>
 
       <div class="fortune-carousel-wrap no-firework">
@@ -1251,12 +1291,12 @@
 
       <div class="wish-box no-firework">
         <div class="wish-presets" id="wish-presets">
-          <button type="button" class="wish-chip">✨ 岁岁常欢愉</button>
+          <button type="button" class="wish-chip">🐑 2027 喜气洋洋</button>
+          <button type="button" class="wish-chip">☀️ 三阳开泰万事顺</button>
           <button type="button" class="wish-chip">🎯 目标全达成</button>
           <button type="button" class="wish-chip">🌙 平安且顺遂</button>
           <button type="button" class="wish-chip">✈️ 去想去的地方</button>
-          <button type="button" class="wish-chip">💫 烦恼全清零</button>
-          <button type="button" class="wish-chip">🍀 好运常相伴</button>
+          <button type="button" class="wish-chip">🍀 扬眉吐气好运来</button>
         </div>
 
         <form class="wish-form" id="wish-form">
@@ -1266,10 +1306,10 @@
             class="wish-input"
             maxlength="24"
             enterkeyhint="send"
-            placeholder="写下你的 2027 新年心愿..."
+            placeholder="写下你的 2027 羊年心愿..."
             autocomplete="off"
           />
-          <button type="submit" class="lantern-btn">放飞星愿灯</button>
+          <button type="submit" class="lantern-btn">放飞瑞羊星愿灯</button>
         </form>
 
         <div class="wish-receipts" id="wish-receipts"></div>
@@ -1279,8 +1319,8 @@
     <!-- 页尾 -->
     <footer class="footer-colophon">
       <div class="footer-divider"></div>
-      <p class="footer-en">Best Wishes For A Bright &amp; Peaceful 2027</p>
-      <p class="footer-cn">愿新岁胜旧岁 · 平安且顺意</p>
+      <p class="footer-en">Best Wishes For A Bright &amp; Auspicious 2027 · Year of the Goat</p>
+      <p class="footer-cn">丁未羊年 · 三阳开泰 · 平安且顺意</p>
     </footer>
   </main>
 
@@ -1295,84 +1335,84 @@
       recipientName: "",
 
       // 信件落款
-      senderSignature: "2027.01.01 · 顺颂时祺",
+      senderSignature: "2027.01.01 · 丁未新岁 · 顺颂时祺",
 
-      // 信件正文段落（真诚、大方、适合好友之间的新年祝福）
+      // 信件正文段落（真诚、大方、融入 2027 丁未羊年吉祥寓意）
       letterParagraphs: [
-        "旧岁的风翻过最后一页日历，转眼就迎来了 2027。岁末年初，想用这张小小的电子贺卡，认真跟你说一声：元旦快乐。",
+        "旧岁的风翻过最后一页日历，转眼就迎来了 2027 丁未羊年。岁末年初，想用这张小小的电子贺卡，认真跟你说一声：元旦快乐！",
         "回望过去这一年，大家各自在忙碌与奔波里认真生活，很开心认识你，也很感谢平日里的交流与关照，让这一年的记忆多了不少轻松愉快的片段。",
         "新的一年，祝你节奏从容、自在顺心——想做的事都能稳步推进，学业与生活都能收获满意的回响；忙碌之余，也别忘了好好休息、吃顿好吃的。",
-        "愿 2027 对你格外友善：烦恼少一点，开心多一点，去想去的地方，看想看的风景，平安健康，万事顺遂。"
+        "愿 2027 丁未羊年为你带来「三阳开泰」的好运：烦恼少一点，开心多一点，去想去的地方，看想看的风景，平安健康，万事顺遂。"
       ],
 
       // 信末高亮祝福语
-      letterHighlight: "2027，元旦快乐！愿新的一年好运常在、顺意安康，每天都过得开心自在。"
+      letterHighlight: "2027 羊年元旦快乐！愿你新岁喜气洋洋、扬眉吐气、顺意安康，每天都过得开心自在。"
     };
 
-    // 9 支精选新年上上签词库（清爽真诚，全员适用）
+    // 9 支精选 2027 丁未羊年上上签词库（清爽真诚，全员适用）
     const FORTUNE_POOL = [
       {
-        tag: "星辰签",
-        rank: "2027 · 上上签",
-        keyword: "从容且笃定",
-        verse: "愿你新的一年节奏松弛、内心笃定，不被外界喧嚣打扰，按自己的步调走得稳稳当当。",
+        tag: "瑞羊签",
+        rank: "2027 丁未 · 上上签",
+        keyword: "三阳开泰",
+        verse: "丁未新岁，三阳开泰！愿你新的一年节奏松弛、内心笃定，开局即顺风，一路步步高升。",
+        icon: "sheep"
+      },
+      {
+        tag: "喜洋签",
+        rank: "2027 丁未 · 上上签",
+        keyword: "喜气洋洋",
+        verse: "旧岁烦恼一键清零，新岁惊喜接连敲门；吃不胖的美食，装不完的开心与好心情。",
+        icon: "sheep"
+      },
+      {
+        tag: "扬眉签",
+        rank: "2027 丁未 · 上上签",
+        keyword: "扬眉吐气",
+        verse: "所有暗自努力与坚持的时光，都将在 2027 迎来高光回响，自信从容、扬眉吐气。",
         icon: "star"
       },
       {
         tag: "山海签",
-        rank: "2027 · 上上签",
+        rank: "2027 丁未 · 上上签",
         keyword: "自在且欢喜",
         verse: "愿你去往向往的风景，遇见合拍的同路人，拥有随时出发的勇气与从容底气。",
         icon: "flower"
       },
       {
         tag: "月光签",
-        rank: "2027 · 上上签",
+        rank: "2027 丁未 · 上上签",
         keyword: "所愿皆落地",
         verse: "那些认真立下的新年 Flag 与小目标，都会在 2027 一步步稳妥兑现。",
         icon: "moon"
       },
       {
-        tag: "锦鲤签",
-        rank: "2027 · 上上签",
-        keyword: "好运常满格",
-        verse: "旧岁烦恼一键清零，新岁惊喜不期而至；吃不胖的美食，装不完的小确幸。",
-        icon: "star"
-      },
-      {
-        tag: "春风签",
-        rank: "2027 · 上上签",
-        keyword: "万事皆顺意",
-        verse: "所有暗自努力与坚持的时光，都将在 2027 迎着春风开出漫山繁花。",
-        icon: "flower"
+        tag: "顺意签",
+        rank: "2027 丁未 · 上上签",
+        keyword: "洋洋得意",
+        verse: "学业工作事半功倍，生活琐事顺手化解，每天都有值得小小得意一下的好消息。",
+        icon: "sheep"
       },
       {
         tag: "晴空签",
-        rank: "2027 · 上上签",
+        rank: "2027 丁未 · 上上签",
         keyword: "岁岁常无忧",
         verse: "愿你的快乐简单纯粹，眉目舒展，四季三餐皆有热气腾腾的烟火气。",
         icon: "moon"
       },
       {
         tag: "璀璨签",
-        rank: "2027 · 上上签",
+        rank: "2027 丁未 · 上上签",
         keyword: "闪闪发光",
         verse: "在自己热爱的领域里发光发热，保持好奇与热情，收获满满的成就感。",
         icon: "star"
       },
       {
-        tag: "甘甜签",
-        rank: "2027 · 上上签",
-        keyword: "生活常回甘",
-        verse: "日子有热茶与好风，偶有小插曲也能轻松化解，所遇皆良善，所行皆坦途。",
+        tag: "吉羊签",
+        rank: "2027 丁未 · 上上签",
+        keyword: "吉羊安康",
+        verse: "烟火向星辰，所愿皆成真；愿 2027 丁未年平安健康，顺意常伴，比去年更自在从容。",
         icon: "flower"
-      },
-      {
-        tag: "良辰签",
-        rank: "2027 · 上上签",
-        keyword: "平安且胜意",
-        verse: "烟火向星辰，所愿皆成真；愿 2027 平安健康，比去年更自在从容。",
-        icon: "moon"
       }
     ];
 
@@ -1403,7 +1443,7 @@
       const name = CONFIG.recipientName.trim();
       if (name) {
         salutationEl.textContent = `致 ${name}：`;
-        inviteTitleEl.textContent = `致 ${name} · 2027 新年贺卡`;
+        inviteTitleEl.textContent = `致 ${name} · 2027 羊年贺卡`;
       }
 
       bodyEl.innerHTML = "";
@@ -1440,13 +1480,13 @@
           const secs = Math.floor((diff / 1000) % 60);
           const pad = (n) => String(n).padStart(2, "0");
 
-          capsuleEl.innerHTML = `<span>✦ 距离 2027 启封</span><strong>${days}天 ${pad(hours)}:${pad(mins)}:${pad(secs)}</strong>`;
+          capsuleEl.innerHTML = `<span>✦ 距离 2027 丁未启封</span><strong>${days}天 ${pad(hours)}:${pad(mins)}:${pad(secs)}</strong>`;
         } else {
           if (!celebratedMidnight && diff > -4000) {
             celebratedMidnight = true;
             launchFireworkShow();
           }
-          capsuleEl.innerHTML = `<span>✦ 2027 已如约而至 · 愿你岁岁常欢愉 ✦</span>`;
+          capsuleEl.innerHTML = `<span>✦ 2027 丁未羊年如约而至 · 喜气洋洋，万事顺遂 ✦</span>`;
         }
       }
 
@@ -2071,13 +2111,13 @@
             { delay: 1960, xRatio: 0.18, yRatio: 0.24, startXRatio: 0.24, shape: "willow",        palette: FIREWORK_PALETTES[5], scale: 1.10 },
             { delay: 2080, xRatio: 0.82, yRatio: 0.24, startXRatio: 0.76, shape: "willow",        palette: FIREWORK_PALETTES[5], scale: 1.10 },
 
-            // 第三幕：2027 漫天锦冠压轴齐放（2550 - 3450ms）
-            { delay: 2550, xRatio: 0.28, yRatio: 0.19, startXRatio: 0.34, shape: "star",          palette: FIREWORK_PALETTES[2], scale: 1.15, fast: true },
-            { delay: 2550, xRatio: 0.72, yRatio: 0.19, startXRatio: 0.66, shape: "star",          palette: FIREWORK_PALETTES[1], scale: 1.15, fast: true },
-            { delay: 2920, xRatio: 0.50, yRatio: 0.16, startXRatio: 0.50, shape: "chrysanthemum", palette: FIREWORK_PALETTES[3], scale: 1.32, fast: true },
-            { delay: 3060, xRatio: 0.36, yRatio: 0.25, startXRatio: 0.40, shape: "crackle",       palette: FIREWORK_PALETTES[0], scale: 1.14, fast: true },
-            { delay: 3060, xRatio: 0.64, yRatio: 0.25, startXRatio: 0.60, shape: "crackle",       palette: FIREWORK_PALETTES[4], scale: 1.14, fast: true },
-            { delay: 3380, xRatio: 0.50, yRatio: 0.20, startXRatio: 0.50, shape: "willow",        palette: FIREWORK_PALETTES[5], scale: 1.38, fast: true }
+            // 第三幕：2027 丁未羊年「三阳开泰」三重金轮 + 漫天锦冠压轴（2550 - 3480ms）
+            { delay: 2550, xRatio: 0.24, yRatio: 0.20, startXRatio: 0.30, shape: "star",          palette: FIREWORK_PALETTES[0], scale: 1.18, fast: true },
+            { delay: 2550, xRatio: 0.50, yRatio: 0.16, startXRatio: 0.50, shape: "chrysanthemum", palette: FIREWORK_PALETTES[0], scale: 1.32, fast: true },
+            { delay: 2550, xRatio: 0.76, yRatio: 0.20, startXRatio: 0.70, shape: "star",          palette: FIREWORK_PALETTES[0], scale: 1.18, fast: true },
+            { delay: 3040, xRatio: 0.35, yRatio: 0.25, startXRatio: 0.40, shape: "crackle",       palette: FIREWORK_PALETTES[1], scale: 1.16, fast: true },
+            { delay: 3040, xRatio: 0.65, yRatio: 0.25, startXRatio: 0.60, shape: "crackle",       palette: FIREWORK_PALETTES[3], scale: 1.16, fast: true },
+            { delay: 3380, xRatio: 0.50, yRatio: 0.20, startXRatio: 0.50, shape: "willow",        palette: FIREWORK_PALETTES[5], scale: 1.40, fast: true }
           ];
 
       // 按钮热烈反馈动效
@@ -2085,11 +2125,11 @@
       if (heroBtn && mode === "grand") {
         const span = heroBtn.querySelector("span");
         heroBtn.classList.add("celebrating");
-        if (span) span.textContent = "🎆 2027 新岁烟火盛放中...";
+        if (span) span.textContent = "🎆 2027 羊年烟火盛放中 · 三阳开泰";
         clearTimeout(showUiTimer);
         showUiTimer = setTimeout(() => {
           heroBtn.classList.remove("celebrating");
-          if (span) span.textContent = "✨ 点亮 2027 新岁烟火";
+          if (span) span.textContent = "✨ 点亮 2027 羊年新岁烟火";
         }, 4200);
       }
 
@@ -2142,6 +2182,12 @@
       ctx.beginPath();
       ctx.arc(0, 12, 2.5 * flicker, 0, Math.PI * 2);
       ctx.fill();
+
+      // 灯面淡淡「羊」字篆印点缀
+      ctx.font = "600 10px 'Songti SC', 'PingFang SC', serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(130, 52, 22, 0.58)";
+      ctx.fillText("羊", 0, 1);
 
       if (item.text) {
         ctx.font = "400 12.5px 'Songti SC', 'PingFang SC', serif";
@@ -2403,8 +2449,20 @@
       requestAnimationFrame(animateSky);
     }
 
-    /* ==================== 2027 新岁上上签（移动端横向轮播 + 分页点联动） ==================== */
+    /* ==================== 2027 丁未羊年上上签（移动端横向轮播 + 分页点联动） ==================== */
     function getCardSvg(type) {
+      if (type === "sheep") {
+        return `<svg class="card-emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 17 C11 15, 9 20, 13 22 C14.5 22.8, 16 21.5, 15.2 20" />
+          <path d="M32 17 C37 15, 39 20, 35 22 C33.5 22.8, 32 21.5, 32.8 20" />
+          <path d="M18 16 C19 12.5, 22.5 12, 24 13.5 C25.5 12, 29 12.5, 30 16" />
+          <path d="M16 19 C14.5 22, 15 27, 18 30 C20 32.5, 22 34, 24 34 C26 34, 28 32.5, 30 30 C33 27, 33.5 22, 32 19" />
+          <circle cx="21" cy="24" r="1.1" fill="currentColor" stroke="none" />
+          <circle cx="27" cy="24" r="1.1" fill="currentColor" stroke="none" />
+          <path d="M22.5 28 Q24 29.6 25.5 28" />
+          <path d="M14 39 Q19 36 24 38.5 Q29 36 34 39" opacity="0.7" />
+        </svg>`;
+      }
       if (type === "moon") {
         return `<svg class="card-emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
           <path d="M31 10C23.5 11.4 18 17.9 18 25.8C18 34.6 25.1 41.8 33.9 41.8C36 41.8 38 41.4 39.8 40.6C36.5 44.3 31.7 46.5 26.4 46.5C16.5 46.5 8.5 38.5 8.5 28.6C8.5 17.8 18 9.5 31 10Z"/>
@@ -2600,7 +2658,7 @@
 
       wishForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const rawText = wishInput.value.trim() || "2027 岁岁常欢愉";
+        const rawText = wishInput.value.trim() || "2027 喜气洋洋，万事顺遂";
         wishInput.blur();
 
         spawnSkyLantern(rawText);
