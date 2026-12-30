@@ -1652,9 +1652,10 @@
   <div class="poster-modal no-firework" id="poster-modal" role="dialog" aria-modal="true">
     <div class="poster-sheet">
       <img id="poster-img" class="poster-img" alt="2027 丁未羊年好运签图" />
-      <div class="poster-tip">✨ 长按图片即可保存到相册，留作 2027 纪念</div>
-      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
-        <a id="poster-download" class="reply-action-btn primary" download="2027-dingwei-lucky-sheep.png" style="text-decoration:none">保存签图 PNG</a>
+      <div class="poster-tip" id="poster-tip">✨ 长按图片即可保存到相册，点下方还能抽不同款瑞羊插画</div>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+        <button type="button" class="reply-action-btn primary" id="poster-reroll-btn">🎲 换一款盲盒插画</button>
+        <a id="poster-download" class="reply-action-btn" download="2027-dingwei-lucky-sheep.png" style="text-decoration:none">保存 PNG</a>
         <button type="button" class="reply-action-btn" id="poster-close-btn">关闭</button>
       </div>
     </div>
@@ -3410,22 +3411,223 @@
         g.restore();
       }
 
-      // 辅助：在海报上绘制「踏祥云·系红围巾金铃铛的 2027 吉祥小瑞羊」原创插画
-      function drawPosterLuckySheep(g, cx, cy) {
+      // 四款 2027 丁未羊年限定插画盲盒主题配置
+      const POSTER_EDITIONS = [
+        {
+          id: "cloud-scarf",
+          code: "NO.01 · 踏云瑞羊",
+          subtitle: "岁序更新 · 喜气洋洋 · 三阳开泰",
+          bgStops: ["#19274a", "#101930", "#070b15"],
+          cardFill: "rgba(22, 33, 58, 0.88)",
+          accent: "#f3d9b1",
+          accentSoft: "#cde2fb",
+          sealTop: "丁未",
+          sealBot: "上吉",
+          sealBg: "#b9382e",
+          decor: "fireworks"
+        },
+        {
+          id: "snow-plum",
+          code: "NO.02 · 踏雪寻梅",
+          subtitle: "瑞雪迎春 · 暗香浮动 · 岁寒清欢",
+          bgStops: ["#122b38", "#0c1e28", "#071017"],
+          cardFill: "rgba(15, 36, 46, 0.88)",
+          accent: "#f6deb4",
+          accentSoft: "#b5e6dc",
+          sealTop: "踏雪",
+          sealBot: "寻梅",
+          sealBg: "#b53f43",
+          decor: "plum"
+        },
+        {
+          id: "sunrise-lucky",
+          code: "NO.03 · 三阳开泰",
+          subtitle: "旭日东升 · 大吉大利 · 万事顺遂",
+          bgStops: ["#3c2130", "#261829", "#110c19"],
+          cardFill: "rgba(46, 26, 40, 0.86)",
+          accent: "#ffe09a",
+          accentSoft: "#ffbfa3",
+          sealTop: "三阳",
+          sealBot: "开泰",
+          sealBg: "#c6422b",
+          decor: "sunrise"
+        },
+        {
+          id: "moon-boat",
+          code: "NO.04 · 星舟揽月",
+          subtitle: "星河漫游 · 好梦成真 · 自在如风",
+          bgStops: ["#211d49", "#141634", "#090b1a"],
+          cardFill: "rgba(27, 26, 62, 0.88)",
+          accent: "#f5dfb8",
+          accentSoft: "#c9c4ff",
+          sealTop: "星河",
+          sealBot: "顺遂",
+          sealBg: "#9b3d54",
+          decor: "cosmos"
+        }
+      ];
+
+      // 随机趣味丁未黄历「宜 / 忌」与幸运小符号池
+      const ALMANAC_NOTES = [
+        { yi: "吃顿热乎美食 · 开心大笑", ji: "过度内耗", charm: "🍊 大吉福橘" },
+        { yi: "按自己节奏慢慢走 · 睡个好觉", ji: "替明天焦虑", charm: "☕ 热手冲咖啡" },
+        { yi: "出门晒太阳 · 拍几张好照片", ji: "忘了夸夸自己", charm: "📷 晴日好光" },
+        { yi: "听喜欢的歌 · 逛逛新风景", ji: "熬夜想太多", charm: "🎵 晚风与好歌" },
+        { yi: "大胆开启新计划 · 接住好运", ji: "犹豫不决", charm: "✨ 流星许愿币" },
+        { yi: "约好友小聚 · 分享快乐", ji: "独自硬扛", charm: "🏮 暖光星愿灯" },
+        { yi: "买束喜欢的小花 · 奖励自己", ji: "忽略小确幸", charm: "🌼 窗台向阳花" },
+        { yi: "保持好奇与热爱 · 轻装前行", ji: "被噪音打扰", charm: "🧭 顺风指南针" }
+      ];
+
+      // 辅助：绘制飘雪寒梅枝（踏雪寻梅款）
+      function drawPlumBranches(g, w) {
+        g.save();
+        const drawBlossom = (bx, by, br) => {
+          g.save();
+          g.translate(bx, by);
+          for (let p = 0; p < 5; p++) {
+            const a = (Math.PI * 2 * p) / 5;
+            g.fillStyle = p % 2 === 0 ? "#f8c9cb" : "#ffe6e4";
+            g.beginPath();
+            g.arc(Math.cos(a) * br * 0.65, Math.sin(a) * br * 0.65, br * 0.52, 0, Math.PI * 2);
+            g.fill();
+          }
+          g.fillStyle = "#ffe088";
+          g.beginPath();
+          g.arc(0, 0, br * 0.28, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        };
+
+        // 左上枝干
+        g.strokeStyle = "rgba(186, 152, 128, 0.55)";
+        g.lineWidth = 4;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(42, 126);
+        g.quadraticCurveTo(132, 146, 208, 198);
+        g.moveTo(116, 144);
+        g.quadraticCurveTo(156, 118, 192, 112);
+        g.stroke();
+
+        // 右上枝干
+        g.beginPath();
+        g.moveTo(w - 42, 156);
+        g.quadraticCurveTo(w - 128, 174, w - 196, 224);
+        g.moveTo(w - 112, 172);
+        g.quadraticCurveTo(w - 142, 140, w - 178, 134);
+        g.stroke();
+
+        drawBlossom(122, 144, 11);
+        drawBlossom(174, 176, 13);
+        drawBlossom(198, 116, 9);
+        drawBlossom(84, 134, 8);
+        drawBlossom(w - 116, 174, 12);
+        drawBlossom(w - 172, 208, 10);
+        drawBlossom(w - 176, 136, 9);
+
+        // 飘落雪花晶点
+        for (let i = 0; i < 36; i++) {
+          const sx = (i * 83 + 57) % (w - 80) + 40;
+          const sy = (i * 61 + 48) % 440 + 50;
+          g.fillStyle = "rgba(230, 248, 255, 0.55)";
+          g.beginPath();
+          g.arc(sx, sy, (i % 3) + 1.5, 0, Math.PI * 2);
+          g.fill();
+        }
+        g.restore();
+      }
+
+      // 辅助：绘制三阳开泰朝霞金轮与祥光（三阳开泰款）
+      function drawSunriseBackdrop(g, w) {
+        g.save();
+        const sun = g.createRadialGradient(w / 2, 222, 24, w / 2, 222, 260);
+        sun.addColorStop(0, "rgba(255, 224, 142, 0.44)");
+        sun.addColorStop(0.45, "rgba(255, 142, 92, 0.16)");
+        sun.addColorStop(1, "rgba(255, 120, 80, 0)");
+        g.fillStyle = sun;
+        g.fillRect(0, 40, w, 420);
+
+        // 放射状晨光细线
+        g.strokeStyle = "rgba(255, 222, 148, 0.14)";
+        g.lineWidth = 1.6;
+        for (let i = 0; i < 24; i++) {
+          const a = (Math.PI * 2 * i) / 24;
+          g.beginPath();
+          g.moveTo(w / 2 + Math.cos(a) * 116, 222 + Math.sin(a) * 116);
+          g.lineTo(w / 2 + Math.cos(a) * 215, 222 + Math.sin(a) * 215);
+          g.stroke();
+        }
+
+        // 两侧象征「三阳」的小金阳
+        [136, w - 136].forEach((sx) => {
+          const sg = g.createRadialGradient(sx, 168, 4, sx, 168, 42);
+          sg.addColorStop(0, "rgba(255, 236, 174, 0.85)");
+          sg.addColorStop(0.55, "rgba(255, 178, 96, 0.25)");
+          sg.addColorStop(1, "rgba(255, 178, 96, 0)");
+          g.fillStyle = sg;
+          g.beginPath();
+          g.arc(sx, 168, 42, 0, Math.PI * 2);
+          g.fill();
+        });
+        g.restore();
+      }
+
+      // 辅助：绘制星河土星与流星（星舟揽月款）
+      function drawCosmosBackdrop(g, w) {
+        g.save();
+        // 左上土星环星球
+        g.translate(136, 160);
+        g.rotate(-0.28);
+        g.strokeStyle = "rgba(201, 196, 255, 0.55)";
+        g.lineWidth = 2.4;
+        g.beginPath();
+        g.ellipse(0, 0, 42, 12, 0, 0, Math.PI * 2);
+        g.stroke();
+        const pg = g.createRadialGradient(-6, -6, 2, 0, 0, 20);
+        pg.addColorStop(0, "#fff2cf");
+        pg.addColorStop(1, "#9a92e0");
+        g.fillStyle = pg;
+        g.beginPath();
+        g.arc(0, 0, 18, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        // 右上划过流星
+        g.save();
+        const mg = g.createLinearGradient(w - 92, 118, w - 210, 194);
+        mg.addColorStop(0, "rgba(255, 248, 224, 0.95)");
+        mg.addColorStop(1, "rgba(190, 210, 255, 0)");
+        g.strokeStyle = mg;
+        g.lineWidth = 2.4;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(w - 92, 118);
+        g.lineTo(w - 210, 194);
+        g.stroke();
+        g.fillStyle = "#ffffff";
+        g.beginPath();
+        g.arc(w - 92, 118, 3.2, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+
+      // 辅助：按不同盲盒主题绘制 4 款风格各异的「2027 吉祥小瑞羊」原创插画
+      function drawPosterLuckySheep(g, cx, cy, variantId = "cloud-scarf") {
         g.save();
         g.translate(cx, cy);
 
-        // 1. 柔和金色星月光环与轨道
-        const halo = g.createRadialGradient(0, -6, 16, 0, -6, 132);
-        halo.addColorStop(0, "rgba(255, 226, 152, 0.34)");
-        halo.addColorStop(0.55, "rgba(243, 217, 177, 0.10)");
+        // 1. 背景柔和星月光环与轨道
+        const halo = g.createRadialGradient(0, -6, 16, 0, -6, 134);
+        halo.addColorStop(0, variantId === "sunrise-lucky" ? "rgba(255, 216, 128, 0.42)" : "rgba(255, 226, 152, 0.32)");
+        halo.addColorStop(0.58, "rgba(243, 217, 177, 0.09)");
         halo.addColorStop(1, "rgba(243, 217, 177, 0)");
         g.fillStyle = halo;
         g.beginPath();
-        g.arc(0, -6, 132, 0, Math.PI * 2);
+        g.arc(0, -6, 134, 0, Math.PI * 2);
         g.fill();
 
-        g.strokeStyle = "rgba(243, 217, 177, 0.36)";
+        g.strokeStyle = "rgba(243, 217, 177, 0.34)";
         g.lineWidth = 1.4;
         g.setLineDash([4, 7]);
         g.beginPath();
@@ -3433,17 +3635,19 @@
         g.stroke();
         g.setLineDash([]);
 
-        // 背景淡淡金月牙
-        g.fillStyle = "rgba(255, 232, 168, 0.85)";
-        g.beginPath();
-        g.arc(-68, -62, 22, 0, Math.PI * 2);
-        g.fill();
-        g.fillStyle = "#15213e";
-        g.beginPath();
-        g.arc(-59, -68, 20, 0, Math.PI * 2);
-        g.fill();
+        if (variantId === "cloud-scarf") {
+          // 经典款背景金月牙
+          g.fillStyle = "rgba(255, 232, 168, 0.85)";
+          g.beginPath();
+          g.arc(-68, -62, 22, 0, Math.PI * 2);
+          g.fill();
+          g.fillStyle = "#15213e";
+          g.beginPath();
+          g.arc(-59, -68, 20, 0, Math.PI * 2);
+          g.fill();
+        }
 
-        // 2. 脚下祥云托座（层叠暖金祥云）
+        // 2. 底座元素（祥云 or 星月小舟）
         const drawCloud = (x, y, s, fill) => {
           g.fillStyle = fill;
           g.beginPath();
@@ -3454,15 +3658,30 @@
           g.fillRect(x - 32 * s, y + 2 * s, 66 * s, 18 * s);
           g.fill();
         };
-        drawCloud(-46, 62, 0.82, "rgba(243, 217, 177, 0.24)");
-        drawCloud(50, 64, 0.78, "rgba(184, 212, 244, 0.22)");
-        drawCloud(0, 66, 1.12, "rgba(252, 236, 206, 0.32)");
+
+        if (variantId === "moon-boat") {
+          // 星舟揽月款：金辉弯月小舟托住小羊
+          const boatGrad = g.createLinearGradient(-80, 15, 80, 82);
+          boatGrad.addColorStop(0, "#fff2c6");
+          boatGrad.addColorStop(0.55, "#f2c977");
+          boatGrad.addColorStop(1, "#d99d43");
+          g.fillStyle = boatGrad;
+          g.beginPath();
+          g.arc(0, 12, 76, 0.12 * Math.PI, 0.88 * Math.PI, false);
+          g.quadraticCurveTo(0, 62, -70, 38);
+          g.closePath();
+          g.fill();
+        } else {
+          drawCloud(-46, 62, 0.82, variantId === "snow-plum" ? "rgba(186, 232, 235, 0.22)" : "rgba(243, 217, 177, 0.24)");
+          drawCloud(50, 64, 0.78, "rgba(184, 212, 244, 0.22)");
+          drawCloud(0, 66, 1.12, variantId === "snow-plum" ? "rgba(232, 248, 252, 0.34)" : "rgba(252, 236, 206, 0.32)");
+        }
 
         // 3. 蓬松云朵小羊身子
         const woolGrad = g.createLinearGradient(0, -45, 0, 65);
         woolGrad.addColorStop(0, "#fffdf8");
-        woolGrad.addColorStop(0.65, "#f8eedb");
-        woolGrad.addColorStop(1, "#e8d2ad");
+        woolGrad.addColorStop(0.65, variantId === "moon-boat" ? "#f4f1ff" : "#f8eedb");
+        woolGrad.addColorStop(1, variantId === "snow-plum" ? "#d9e6ea" : "#e8d2ad");
         g.fillStyle = woolGrad;
         const bodyPuffs = [
           [-34, 22, 24], [34, 22, 24],
@@ -3478,16 +3697,23 @@
 
         // 可爱小羊蹄
         g.fillStyle = "#c89b62";
-        roundRectPath(g, -24, 52, 13, 18, 6);
+        roundRectPath(g, -24, 50, 13, 16, 6);
         g.fill();
-        roundRectPath(g, 11, 52, 13, 18, 6);
+        roundRectPath(g, 11, 50, 13, 16, 6);
         g.fill();
 
-        // 4. 喜庆朱红新年围巾 + 小金铃铛
-        g.fillStyle = "#c84036";
+        // 4. 按不同款式搭配不同配饰（红围巾 / 冬日蓝巾 / 抱福橘 / 星河披肩）
+        const scarfColor = variantId === "snow-plum"
+          ? "#3b889c"
+          : variantId === "moon-boat"
+            ? "#5b52a8"
+            : variantId === "sunrise-lucky"
+              ? "#d95b2b"
+              : "#c84036";
+
+        g.fillStyle = scarfColor;
         roundRectPath(g, -30, 8, 60, 15, 7);
         g.fill();
-        // 围巾飘带
         g.beginPath();
         g.moveTo(12, 18);
         g.quadraticCurveTo(26, 28, 22, 46);
@@ -3495,7 +3721,6 @@
         g.quadraticCurveTo(12, 30, 4, 20);
         g.closePath();
         g.fill();
-        // 围巾金线纹
         g.strokeStyle = "#f7d488";
         g.lineWidth = 1.6;
         g.beginPath();
@@ -3503,20 +3728,37 @@
         g.lineTo(20, 41);
         g.stroke();
 
-        // 胸前闪亮小金铃
-        const bellGrad = g.createRadialGradient(-2, 24, 1, 0, 26, 9);
-        bellGrad.addColorStop(0, "#fff8d6");
-        bellGrad.addColorStop(0.55, "#f5c55a");
-        bellGrad.addColorStop(1, "#c48828");
-        g.fillStyle = bellGrad;
-        g.beginPath();
-        g.arc(0, 26, 8.5, 0, Math.PI * 2);
-        g.fill();
-        g.strokeStyle = "#8a5a14";
-        g.lineWidth = 1.4;
-        g.beginPath();
-        g.arc(0, 28, 2.2, 0, Math.PI * 2);
-        g.stroke();
+        if (variantId === "sunrise-lucky") {
+          // 三阳开泰款：胸前抱一颗圆润发亮的「大吉福橘」
+          const orgGrad = g.createRadialGradient(-4, 34, 2, 0, 38, 16);
+          orgGrad.addColorStop(0, "#ffe08a");
+          orgGrad.addColorStop(0.55, "#ff8e2b");
+          orgGrad.addColorStop(1, "#d95516");
+          g.fillStyle = orgGrad;
+          g.beginPath();
+          g.arc(0, 38, 15, 0, Math.PI * 2);
+          g.fill();
+          // 福橘绿叶
+          g.fillStyle = "#4caf70";
+          g.beginPath();
+          g.ellipse(6, 22, 7, 3.5, -0.45, 0, Math.PI * 2);
+          g.fill();
+        } else {
+          // 闪亮小金铃铛
+          const bellGrad = g.createRadialGradient(-2, 24, 1, 0, 26, 9);
+          bellGrad.addColorStop(0, "#fff8d6");
+          bellGrad.addColorStop(0.55, "#f5c55a");
+          bellGrad.addColorStop(1, "#c48828");
+          g.fillStyle = bellGrad;
+          g.beginPath();
+          g.arc(0, 26, 8.5, 0, Math.PI * 2);
+          g.fill();
+          g.strokeStyle = "#8a5a14";
+          g.lineWidth = 1.4;
+          g.beginPath();
+          g.arc(0, 28, 2.2, 0, Math.PI * 2);
+          g.stroke();
+        }
 
         // 5. 精致金色卷角（左右对称）
         const drawHorn = (dir) => {
@@ -3576,16 +3818,66 @@
         });
         g.fill();
 
-        // 弯弯笑眼（友善开心）
+        // 头顶主题小头饰（踏雪款戴针织绒球帽 / 三阳款戴小金冠 / 星舟款戴星芒发饰）
+        if (variantId === "snow-plum") {
+          g.fillStyle = "#3b889c";
+          g.beginPath();
+          g.arc(0, -56, 17, Math.PI, 0);
+          g.closePath();
+          g.fill();
+          g.fillStyle = "#fff9ef";
+          roundRectPath(g, -20, -59, 40, 8, 4);
+          g.fill();
+          g.beginPath();
+          g.arc(0, -75, 6.5, 0, Math.PI * 2);
+          g.fill();
+        } else if (variantId === "sunrise-lucky") {
+          g.fillStyle = "#ffd66b";
+          g.beginPath();
+          g.moveTo(-14, -58);
+          g.lineTo(-10, -72);
+          g.lineTo(-3, -64);
+          g.lineTo(0, -76);
+          g.lineTo(3, -64);
+          g.lineTo(10, -72);
+          g.lineTo(14, -58);
+          g.closePath();
+          g.fill();
+        } else if (variantId === "moon-boat") {
+          g.fillStyle = "#ffe58f";
+          g.beginPath();
+          g.moveTo(0, -76);
+          g.quadraticCurveTo(0, -64, 11, -64);
+          g.quadraticCurveTo(0, -64, 0, -52);
+          g.quadraticCurveTo(0, -64, -11, -64);
+          g.quadraticCurveTo(0, -64, 0, -76);
+          g.fill();
+        }
+
+        // 弯弯笑眼 / 亮晶晶大眼交替
         g.strokeStyle = "#3a291c";
         g.lineWidth = 2.8;
         g.lineCap = "round";
-        g.beginPath();
-        g.arc(-13, -18, 5.5, Math.PI * 1.15, Math.PI * 1.85);
-        g.stroke();
-        g.beginPath();
-        g.arc(13, -18, 5.5, Math.PI * 1.15, Math.PI * 1.85);
-        g.stroke();
+        if (variantId === "moon-boat") {
+          // 亮晶晶星星眼
+          g.fillStyle = "#2b201b";
+          g.beginPath();
+          g.arc(-13, -18, 4.2, 0, Math.PI * 2);
+          g.arc(13, -18, 4.2, 0, Math.PI * 2);
+          g.fill();
+          g.fillStyle = "#ffffff";
+          g.beginPath();
+          g.arc(-14.5, -19.5, 1.5, 0, Math.PI * 2);
+          g.arc(11.5, -19.5, 1.5, 0, Math.PI * 2);
+          g.fill();
+        } else {
+          g.beginPath();
+          g.arc(-13, -18, 5.5, Math.PI * 1.15, Math.PI * 1.85);
+          g.stroke();
+          g.beginPath();
+          g.arc(13, -18, 5.5, Math.PI * 1.15, Math.PI * 1.85);
+          g.stroke();
+        }
 
         // 暖橘元气小腮红
         g.fillStyle = "rgba(238, 142, 108, 0.36)";
@@ -3660,12 +3952,12 @@
         g.restore();
       }
 
-      // 辅助：传统朱红篆意方印（丁未 / 上吉）
-      function drawVermilionSeal(g, x, y, textTop, textBot) {
+      // 辅助：传统朱红篆意方印
+      function drawVermilionSeal(g, x, y, textTop, textBot, bgColor = "#b9382e") {
         g.save();
         g.translate(x, y);
         g.rotate(-0.08);
-        g.fillStyle = "#b9382e";
+        g.fillStyle = bgColor;
         roundRectPath(g, -28, -28, 56, 56, 8);
         g.fill();
         g.strokeStyle = "rgba(255, 232, 196, 0.78)";
@@ -3681,115 +3973,140 @@
         g.restore();
       }
 
-      // 纯原生离屏 Canvas 绘制「2027 丁未羊年瑞羊插画好运签图」（零外部库，图文并茂）
-      function generateFortunePoster() {
+      let lastEditionIdx = -1;
+      let lastAlmanacIdx = -1;
+
+      // 纯原生离屏 Canvas 绘制「2027 丁未羊年四款盲盒插画好运签图」
+      function generateFortunePoster(randomizeAll = false) {
+        // 随机选取不同款式（保证连续点击不重复）
+        let edIdx = Math.floor(Math.random() * POSTER_EDITIONS.length);
+        if (edIdx === lastEditionIdx) edIdx = (edIdx + 1) % POSTER_EDITIONS.length;
+        lastEditionIdx = edIdx;
+        const edition = POSTER_EDITIONS[edIdx];
+
+        let almIdx = Math.floor(Math.random() * ALMANAC_NOTES.length);
+        if (almIdx === lastAlmanacIdx) almIdx = (almIdx + 1) % ALMANAC_NOTES.length;
+        lastAlmanacIdx = almIdx;
+        const almanac = ALMANAC_NOTES[almIdx];
+
+        const f = randomizeAll
+          ? FORTUNE_POOL[Math.floor(Math.random() * FORTUNE_POOL.length)]
+          : (latestFlippedFortune || FORTUNE_POOL[Math.floor(Math.random() * FORTUNE_POOL.length)]);
+
         const w = 750;
-        const h = 1120;
+        const h = 1140;
         const pc = document.createElement("canvas");
         pc.width = w;
         pc.height = h;
         const g = pc.getContext("2d");
 
-        // 1. 深邃星河背景
+        // 1. 主题渐变夜空/朝霞背景
         const bg = g.createLinearGradient(0, 0, 0, h);
-        bg.addColorStop(0, "#19274a");
-        bg.addColorStop(0.48, "#101930");
-        bg.addColorStop(1, "#070b15");
+        bg.addColorStop(0, edition.bgStops[0]);
+        bg.addColorStop(0.5, edition.bgStops[1]);
+        bg.addColorStop(1, edition.bgStops[2]);
         g.fillStyle = bg;
         g.fillRect(0, 0, w, h);
 
-        // 远空柔光与背景烟火、孔明灯
-        drawPosterFirework(g, 134, 152, 64, "#ffe28a", "#ff8d5c");
-        drawPosterFirework(g, 622, 178, 56, "#9ef3ff", "#ffe28a");
-        drawPosterLantern(g, 644, 296, 0.96);
-        drawPosterLantern(g, 108, 306, 0.74);
-
-        // 细碎繁星
-        for (let i = 0; i < 88; i++) {
-          const sx = (i * 97 + 43) % (w - 60) + 30;
-          const sy = (i * 131 + 29) % (h - 60) + 30;
-          g.fillStyle = i % 3 === 0 ? "rgba(243,217,177,0.75)" : "rgba(255,255,255,0.52)";
+        // 细碎随机星辰
+        for (let i = 0; i < 90; i++) {
+          const sx = Math.random() * (w - 80) + 40;
+          const sy = Math.random() * (h - 80) + 40;
+          g.fillStyle = i % 3 === 0 ? "rgba(243,217,177,0.72)" : "rgba(255,255,255,0.48)";
           g.beginPath();
-          g.arc(sx, sy, (i % 3) * 0.65 + 0.7, 0, Math.PI * 2);
+          g.arc(sx, sy, Math.random() * 1.6 + 0.5, 0, Math.PI * 2);
           g.fill();
         }
 
-        // 双层精致烫金边框 + 四角回纹角花
+        // 2. 按盲盒款式绘制专属背景装饰（烟火 / 寒梅飘雪 / 三阳朝霞 / 土星流星）
+        if (edition.decor === "plum") {
+          drawPlumBranches(g, w);
+        } else if (edition.decor === "sunrise") {
+          drawSunriseBackdrop(g, w);
+          drawPosterLantern(g, 642, 300, 0.9);
+        } else if (edition.decor === "cosmos") {
+          drawCosmosBackdrop(g, w);
+        } else {
+          drawPosterFirework(g, 134, 152, 64, "#ffe28a", "#ff8d5c");
+          drawPosterFirework(g, 622, 178, 56, "#9ef3ff", "#ffe28a");
+          drawPosterLantern(g, 644, 296, 0.94);
+          drawPosterLantern(g, 108, 306, 0.74);
+        }
+
+        // 双层精致烫金边框
         g.strokeStyle = "rgba(243, 217, 177, 0.48)";
         g.lineWidth = 2;
         roundRectPath(g, 28, 28, w - 56, h - 56, 24);
         g.stroke();
-
         g.strokeStyle = "rgba(243, 217, 177, 0.18)";
         g.lineWidth = 1;
         roundRectPath(g, 42, 42, w - 84, h - 84, 18);
         g.stroke();
 
-        // 顶部眉标
-        g.fillStyle = "#f3d9b1";
-        g.font = "400 20px Georgia, serif";
+        // 顶部典藏编号眉标
+        g.fillStyle = edition.accent;
+        g.font = "400 20px 'Songti SC', Georgia, serif";
         g.textAlign = "center";
-        g.fillText("✦  2027 · YEAR OF THE GOAT · DINGWEI  ✦", w / 2, 92);
+        g.fillText(`✦  2027 丁未限定  ·  ${edition.code}  ✦`, w / 2, 92);
 
-        // 2. 核心视觉：原创手绘「踏祥云小瑞羊」插画
-        drawPosterLuckySheep(g, w / 2, 232);
+        // 3. 核心视觉：四款不同造型与配饰的「2027 吉祥小瑞羊」插画
+        drawPosterLuckySheep(g, w / 2, 232, edition.id);
 
-        // 3. 年份主标题
-        const yrGrad = g.createLinearGradient(w * 0.3, 330, w * 0.7, 420);
+        // 4. 年份主标题
+        const yrGrad = g.createLinearGradient(w * 0.25, 340, w * 0.75, 420);
         yrGrad.addColorStop(0, "#fffdf9");
-        yrGrad.addColorStop(0.5, "#f5dcb4");
-        yrGrad.addColorStop(1, "#cde2fb");
+        yrGrad.addColorStop(0.5, edition.accent);
+        yrGrad.addColorStop(1, edition.accentSoft);
         g.fillStyle = yrGrad;
-        g.font = "300 76px Georgia, serif";
+        g.font = "300 74px Georgia, serif";
         g.fillText("2027 · 丁未羊年", w / 2, 408);
 
-        g.fillStyle = "rgba(243, 217, 177, 0.84)";
+        g.fillStyle = "rgba(243, 217, 177, 0.86)";
         g.font = "400 23px 'Songti SC', 'PingFang SC', serif";
-        g.fillText("岁序更新 · 喜气洋洋 · 三阳开泰", w / 2, 452);
+        g.fillText(edition.subtitle, w / 2, 452);
 
-        // 4. 签文御守主卡片
-        g.fillStyle = "rgba(22, 33, 58, 0.88)";
+        // 5. 签文御守主卡片
+        g.fillStyle = edition.cardFill;
         g.strokeStyle = "rgba(243, 217, 177, 0.44)";
         g.lineWidth = 1.6;
-        roundRectPath(g, 74, 492, w - 148, 378, 26);
+        roundRectPath(g, 72, 490, w - 144, 376, 26);
         g.fill();
         g.stroke();
 
         g.strokeStyle = "rgba(243, 217, 177, 0.16)";
         g.lineWidth = 1;
         g.setLineDash([4, 6]);
-        roundRectPath(g, 88, 506, w - 176, 350, 18);
+        roundRectPath(g, 86, 504, w - 172, 348, 18);
         g.stroke();
         g.setLineDash([]);
 
-        // 右上角朱红篆印「丁未 上吉」
-        drawVermilionSeal(g, w - 142, 558, "丁未", "上吉");
+        // 右上角主题朱红篆印
+        drawVermilionSeal(g, w - 140, 556, edition.sealTop, edition.sealBot, edition.sealBg);
 
-        const f = latestFlippedFortune || FORTUNE_POOL[0];
-        g.fillStyle = "#f3d9b1";
+        g.fillStyle = edition.accent;
         g.font = "400 23px 'Songti SC', 'PingFang SC', serif";
         g.textAlign = "center";
-        g.fillText(`✦  ${f.rank} · ${f.tag}  ✦`, w / 2, 562);
+        g.fillText(`✦  ${f.rank} · ${f.tag}  ✦`, w / 2, 560);
 
         g.fillStyle = "#ffffff";
         g.font = "600 60px 'Songti SC', 'PingFang SC', serif";
-        g.fillText(f.keyword, w / 2, 650);
+        g.fillText(f.keyword, w / 2, 646);
 
         // 精致金色分隔饰线
         g.strokeStyle = "rgba(243, 217, 177, 0.42)";
         g.lineWidth = 1.2;
         g.beginPath();
-        g.moveTo(w / 2 - 110, 682);
-        g.lineTo(w / 2 - 22, 682);
-        g.moveTo(w / 2 + 22, 682);
-        g.lineTo(w / 2 + 110, 682);
+        g.moveTo(w / 2 - 110, 678);
+        g.lineTo(w / 2 - 22, 678);
+        g.moveTo(w / 2 + 22, 678);
+        g.lineTo(w / 2 + 110, 678);
         g.stroke();
-        g.fillStyle = "#f3d9b1";
+        g.fillStyle = edition.accent;
         g.font = "400 18px serif";
-        g.fillText("✦", w / 2, 688);
+        g.fillText("✦", w / 2, 684);
 
-        // 自动换行绘制签文（支持中文标点避头尾，绝不出现孤立句号）
-        g.fillStyle = "rgba(252, 248, 242, 0.9)";
+        // 自动换行绘制签文（中文标点避头尾）
+        g.fillStyle = "rgba(252, 248, 242, 0.92)";
         g.font = "300 26px 'Songti SC', 'PingFang SC', serif";
         const chars = Array.from(f.verse);
         const lines = [];
@@ -3807,45 +4124,61 @@
           }
         }
         if (line) lines.push(line);
-        const startY = lines.length <= 2 ? 752 : 736;
+        const startY = lines.length <= 2 ? 748 : 732;
         lines.forEach((ln, idx) => {
           g.fillText(ln, w / 2, startY + idx * 44);
         });
 
-        // 5. 底部心愿与小羊纳福铭牌
-        g.fillStyle = "rgba(243, 217, 177, 0.12)";
-        g.strokeStyle = "rgba(243, 217, 177, 0.3)";
+        // 6. 趣味丁未小黄历「宜 / 忌」与幸运符号栏
+        g.fillStyle = "rgba(243, 217, 177, 0.11)";
+        g.strokeStyle = "rgba(243, 217, 177, 0.30)";
         g.lineWidth = 1.2;
-        roundRectPath(g, 98, 906, w - 196, 62, 31);
+        roundRectPath(g, 84, 898, w - 168, 92, 20);
         g.fill();
         g.stroke();
 
         g.fillStyle = "#ffe6b0";
-        g.font = "400 24px 'Songti SC', 'PingFang SC', serif";
-        g.fillText(`🏮 2027 新岁心愿：「${latestWishText}」`, w / 2, 946);
+        g.font = "400 22px 'Songti SC', 'PingFang SC', serif";
+        g.fillText(`宜：${almanac.yi}   ·   忌：${almanac.ji}`, w / 2, 936);
+
+        g.fillStyle = edition.accentSoft;
+        g.font = "400 21px 'Songti SC', 'PingFang SC', serif";
+        g.fillText(`🏮 心愿：「${latestWishText}」   ·   幸运物：${almanac.charm}`, w / 2, 972);
 
         const luckFoot = sheepPats > 0
-          ? `🐑 已收集 ${sheepPats} 份瑞羊好运  ·  2027.01.01 平安顺遂`
+          ? `🐑 已集 ${sheepPats} 份小瑞羊好运  ·  2027.01.01 平安顺遂`
           : `🐑 丁未祥羊纳福  ·  2027.01.01 平安顺遂`;
-        g.fillStyle = "rgba(205, 226, 251, 0.78)";
-        g.font = "400 21px 'Songti SC', 'PingFang SC', serif";
-        g.fillText(luckFoot, w / 2, 1020);
+        g.fillStyle = "rgba(243, 217, 177, 0.78)";
+        g.font = "400 20px 'Songti SC', 'PingFang SC', serif";
+        g.fillText(luckFoot, w / 2, 1044);
 
-        g.fillStyle = "rgba(243, 217, 177, 0.45)";
-        g.font = "400 17px Georgia, serif";
-        g.fillText("MAY 2027 BRING YOU JOY & GOOD FORTUNE", w / 2, 1062);
+        g.fillStyle = "rgba(243, 217, 177, 0.44)";
+        g.font = "400 16px Georgia, serif";
+        g.fillText("MAY 2027 BRING YOU JOY & GOOD FORTUNE", w / 2, 1082);
 
-        return pc.toDataURL("image/png");
+        return { dataUrl: pc.toDataURL("image/png"), edition };
+      }
+
+      const posterRerollBtn = document.getElementById("poster-reroll-btn");
+      const posterTipEl = document.getElementById("poster-tip");
+
+      function showGeneratedPoster(randomizeAll) {
+        const { dataUrl, edition } = generateFortunePoster(randomizeAll);
+        if (posterImg) posterImg.src = dataUrl;
+        if (posterDownload) {
+          posterDownload.href = dataUrl;
+          posterDownload.download = `2027-${edition.id}.png`;
+        }
+        if (posterTipEl) {
+          posterTipEl.textContent = `✨ 已抽中「${edition.code}」款 · 长按图片保存或再换一款`;
+        }
+        posterModal.classList.add("open");
+        musicBox.playSparkleChime();
       }
 
       if (makePosterBtn && posterModal) {
-        makePosterBtn.addEventListener("click", () => {
-          const dataUrl = generateFortunePoster();
-          if (posterImg) posterImg.src = dataUrl;
-          if (posterDownload) posterDownload.href = dataUrl;
-          posterModal.classList.add("open");
-          musicBox.playSparkleChime();
-        });
+        makePosterBtn.addEventListener("click", () => showGeneratedPoster(false));
+        posterRerollBtn?.addEventListener("click", () => showGeneratedPoster(true));
         posterCloseBtn?.addEventListener("click", () => posterModal.classList.remove("open"));
         posterModal.addEventListener("click", (e) => {
           if (e.target === posterModal) posterModal.classList.remove("open");
