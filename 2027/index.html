@@ -998,6 +998,291 @@
       color: rgba(245, 236, 226, 0.46);
     }
 
+    /* ==================== 第五幕：隔空碰杯 & 好友回礼互动 ==================== */
+    .reply-banner {
+      display: none;
+      max-width: 460px;
+      margin: 0 auto 18px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: rgba(243, 217, 177, 0.12);
+      border: 1px solid rgba(243, 217, 177, 0.36);
+      font-family: var(--serif-cn);
+      font-size: 13.5px;
+      color: var(--ivory);
+      line-height: 1.65;
+      letter-spacing: 0.04em;
+    }
+
+    .reply-banner.show {
+      display: block;
+    }
+
+    .cheers-card {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 28px 20px 26px;
+      border-radius: 22px;
+      background: linear-gradient(170deg, rgba(24, 34, 58, 0.88) 0%, rgba(14, 20, 38, 0.94) 100%);
+      border: 1px solid var(--glass-border);
+      text-align: center;
+    }
+
+    .cheers-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 222, 150, 0.65);
+      background: linear-gradient(135deg, rgba(255, 214, 132, 0.25), rgba(148, 198, 255, 0.22));
+      color: var(--ivory);
+      font-family: var(--serif-cn);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(243, 217, 177, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .cheers-btn:active,
+    .cheers-btn.clink {
+      transform: scale(0.95);
+      background: linear-gradient(135deg, rgba(255, 214, 132, 0.42), rgba(148, 198, 255, 0.36));
+      box-shadow: 0 0 28px rgba(255, 216, 138, 0.42);
+    }
+
+    .cheers-status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--champagne);
+      min-height: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .cheers-divider {
+      height: 1px;
+      margin: 22px auto 20px;
+      background: linear-gradient(90deg, transparent, rgba(243, 217, 177, 0.25), transparent);
+    }
+
+    .reply-sub-title {
+      font-family: var(--serif-cn);
+      font-size: 15px;
+      color: var(--ivory);
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .reply-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .reply-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 217, 177, 0.36);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ivory);
+      font-size: 13.5px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .reply-action-btn.primary {
+      background: linear-gradient(135deg, #f3d9b1 0%, #d4e4f7 100%);
+      border-color: rgba(243, 217, 177, 0.7);
+      color: #161d2e;
+      font-weight: 600;
+    }
+
+    .reply-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==================== 悬浮互动彩蛋：摸摸 2027 吉祥小瑞羊 ==================== */
+    .sheep-buddy-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(16px) scale(0.9);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheep-buddy-wrap.ready {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .sheep-bubble {
+      max-width: 220px;
+      padding: 8px 13px;
+      border-radius: 16px 16px 4px 16px;
+      background: rgba(18, 26, 46, 0.94);
+      border: 1px solid rgba(243, 217, 177, 0.42);
+      color: var(--ivory);
+      font-family: var(--serif-cn);
+      font-size: 12.5px;
+      line-height: 1.55;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .sheep-bubble.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sheep-buddy-btn {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(243, 217, 177, 0.52);
+      background: radial-gradient(circle at 35% 30%, rgba(44, 60, 96, 0.96), rgba(16, 23, 42, 0.96));
+      color: var(--champagne);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.45),
+        0 0 0 5px rgba(243, 217, 177, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sheep-buddy-btn:active,
+    .sheep-buddy-btn.hop {
+      animation: sheepHop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow:
+        0 10px 30px rgba(243, 217, 177, 0.35),
+        0 0 0 8px rgba(243, 217, 177, 0.16);
+    }
+
+    .sheep-pat-badge {
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe394, #f5b858);
+      color: #1f170c;
+      font-size: 11px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheep-pat-badge.show {
+      display: inline-flex;
+    }
+
+    @keyframes sheepHop {
+      0% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.14) translateY(-7px) rotate(-8deg); }
+      65% { transform: scale(0.96) translateY(0) rotate(6deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* ==================== 2027 羊年好运签图弹窗 ==================== */
+    .poster-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(6, 9, 18, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .poster-modal.open {
+      display: flex;
+    }
+
+    .poster-sheet {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(165deg, #162038, #0d1324);
+      border: 1px solid rgba(243, 217, 177, 0.36);
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .poster-img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(243, 217, 177, 0.25);
+      margin-bottom: 12px;
+    }
+
+    .poster-tip {
+      font-size: 12.5px;
+      color: var(--champagne);
+      margin-bottom: 14px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==================== 轻量互动提示条 ==================== */
+    .toast-bar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      z-index: 180;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(18, 26, 46, 0.94);
+      border: 1px solid rgba(243, 217, 177, 0.48);
+      color: var(--ivory);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     /* ==================== 平板与桌面端渐进增强 ==================== */
     @media (min-width: 720px) {
       .top-bar {
@@ -1185,6 +1470,7 @@
   <main>
     <!-- 第一幕：2027 元旦快乐主视觉 -->
     <section class="hero-section">
+      <div class="reply-banner no-firework" id="reply-banner"></div>
       <div class="celestial-halo">
         <svg class="halo-ring-svg" viewBox="0 0 400 400" fill="none">
           <circle cx="200" cy="200" r="186" stroke="rgba(243,217,177,0.24)" stroke-width="0.9" stroke-dasharray="3 7" />
@@ -1215,7 +1501,7 @@
         <button class="primary-glow-btn" id="hero-firework-btn" type="button">
           <span>✨ 点亮 2027 羊年新岁烟火</span>
         </button>
-        <span class="sky-tap-hint">轻触屏幕夜空空白处，随时点亮指尖烟火</span>
+        <span class="sky-tap-hint">轻触夜空放烟火 · 长按蓄力放超级大礼花 · 滑动留星尘</span>
       </div>
 
       <a href="#letter-chapter" class="scroll-cue no-firework">
@@ -1316,6 +1602,57 @@
       </div>
     </section>
 
+    <!-- 第五幕：隔空碰杯 & 好友双向回礼 -->
+    <section class="chapter" id="cheers-chapter">
+      <div class="section-header">
+        <p class="section-overline">Cheers &amp; Reply · 2027</p>
+        <h3 class="section-title">隔空碰杯 · 回赠新年祝福</h3>
+        <p class="section-desc">接住这份丁未羊年好运，也可以把你的好运签或回信发回微信</p>
+      </div>
+
+      <div class="cheers-card no-firework">
+        <button type="button" class="cheers-btn" id="cheers-btn">
+          <span>🥂 隔空碰杯 · 接住 2027 好运</span>
+        </button>
+        <div class="cheers-status" id="cheers-status">点一下隔空干杯，祝 2027 彼此都顺顺利利！</div>
+
+        <div class="cheers-divider"></div>
+
+        <div class="reply-sub-title">给发来贺卡的朋友回一句祝福</div>
+        <div class="wish-presets" id="reply-presets">
+          <button type="button" class="wish-chip reply-chip">🐑 收到啦！也祝你 2027 喜气洋洋</button>
+          <button type="button" class="wish-chip reply-chip">🎆 烟花超好看！新年一起冲</button>
+          <button type="button" class="wish-chip reply-chip">☀️ 接住三阳开泰好运，万事顺遂</button>
+        </div>
+
+        <div class="wish-form" style="max-width:480px">
+          <input
+            type="text"
+            id="reply-input"
+            class="wish-input"
+            maxlength="40"
+            placeholder="写一句想回复的新年祝福（选填）..."
+            autocomplete="off"
+          />
+          <input
+            type="text"
+            id="reply-name-input"
+            class="wish-input"
+            style="max-width:140px"
+            maxlength="12"
+            placeholder="你的署名"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="reply-actions">
+          <button type="button" class="reply-action-btn primary" id="copy-reply-btn">💌 复制回信发微信</button>
+          <button type="button" class="reply-action-btn" id="copy-link-reply-btn">🔗 生成回礼专属链接</button>
+          <button type="button" class="reply-action-btn" id="make-poster-btn">🎴 生成羊年好运签图</button>
+        </div>
+      </div>
+    </section>
+
     <!-- 页尾 -->
     <footer class="footer-colophon">
       <div class="footer-divider"></div>
@@ -1323,6 +1660,38 @@
       <p class="footer-cn">丁未羊年 · 三阳开泰 · 平安且顺意</p>
     </footer>
   </main>
+
+  <!-- 悬浮互动彩蛋：摸摸 2027 吉祥小瑞羊 -->
+  <div class="sheep-buddy-wrap no-firework" id="sheep-buddy-wrap">
+    <div class="sheep-bubble" id="sheep-bubble">咩～点我摸摸小瑞羊，领取 2027 好运！</div>
+    <button type="button" class="sheep-buddy-btn" id="sheep-buddy-btn" aria-label="摸摸 2027 吉祥小瑞羊" title="摸摸 2027 吉祥小瑞羊">
+      <span class="sheep-pat-badge" id="sheep-pat-badge">0</span>
+      <svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18 C10 16, 8 21, 12 23 C13.5 23.8, 15 22.5, 14.2 21" />
+        <path d="M33 18 C38 16, 40 21, 36 23 C34.5 23.8, 33 22.5, 33.8 21" />
+        <path d="M17 17 C18.5 13, 22 12.5, 24 14 C26 12.5, 29.5 13, 31 17" />
+        <path d="M15 20 C13.5 23, 14 28, 17 31.5 C19.5 34, 21.8 35.5, 24 35.5 C26.2 35.5, 28.5 34, 31 31.5 C34 28, 34.5 23, 33 20" />
+        <circle cx="20.8" cy="25" r="1.3" fill="currentColor" stroke="none" />
+        <circle cx="27.2" cy="25" r="1.3" fill="currentColor" stroke="none" />
+        <path d="M22.2 29.2 Q24 31 25.8 29.2" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- 2027 羊年好运签图分享弹窗 -->
+  <div class="poster-modal no-firework" id="poster-modal" role="dialog" aria-modal="true">
+    <div class="poster-sheet">
+      <img id="poster-img" class="poster-img" alt="2027 丁未羊年好运签图" />
+      <div class="poster-tip">✨ 微信中长按上方图片，即可保存相册或直接发给好友</div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <a id="poster-download" class="reply-action-btn primary" download="2027-dingwei-newyear-card.png" style="text-decoration:none">下载签图 PNG</a>
+        <button type="button" class="reply-action-btn" id="poster-close-btn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻量反馈提示 -->
+  <div class="toast-bar" id="toast-bar"></div>
 
   <script>
     /**
@@ -1433,17 +1802,65 @@
       }
     })();
 
-    /* ==================== 初始化信件文案 ==================== */
+    /* ==================== 轻量提示与剪贴板工具 ==================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast-bar");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* ==================== 初始化信件文案（支持 ?to= &from= &msg= 好友回礼参数） ==================== */
+    let urlParamsState = { to: "", from: "", msg: "" };
     function initLetterContent() {
       const salutationEl = document.getElementById("letter-salutation");
       const inviteTitleEl = document.getElementById("invite-title");
       const bodyEl = document.getElementById("letter-body");
       const signoffEl = document.getElementById("letter-signoff");
+      const replyBannerEl = document.getElementById("reply-banner");
 
-      const name = CONFIG.recipientName.trim();
+      try {
+        const params = new URLSearchParams(window.location.search);
+        urlParamsState.to = (params.get("to") || "").trim().slice(0, 16);
+        urlParamsState.from = (params.get("from") || "").trim().slice(0, 16);
+        urlParamsState.msg = (params.get("msg") || "").trim().slice(0, 60);
+      } catch (e) {}
+
+      const name = urlParamsState.to || CONFIG.recipientName.trim();
       if (name) {
         salutationEl.textContent = `致 ${name}：`;
         inviteTitleEl.textContent = `致 ${name} · 2027 羊年贺卡`;
+      }
+
+      if (urlParamsState.msg && replyBannerEl) {
+        const fromLabel = urlParamsState.from ? `来自 ${urlParamsState.from} 的新年留言` : "来自好友的新年回信";
+        replyBannerEl.textContent = `✦ ${fromLabel}：「${urlParamsState.msg}」`;
+        replyBannerEl.classList.add("show");
       }
 
       bodyEl.innerHTML = "";
@@ -1453,6 +1870,12 @@
         bodyEl.appendChild(p);
       });
 
+      if (urlParamsState.msg) {
+        const customP = document.createElement("p");
+        customP.textContent = `附言：「${urlParamsState.msg}」`;
+        bodyEl.appendChild(customP);
+      }
+
       if (CONFIG.letterHighlight) {
         const hp = document.createElement("p");
         hp.className = "letter-highlight";
@@ -1460,7 +1883,9 @@
         bodyEl.appendChild(hp);
       }
 
-      signoffEl.textContent = CONFIG.senderSignature;
+      signoffEl.textContent = urlParamsState.from
+        ? `2027.01.01 · 来自 ${urlParamsState.from} 的羊年祝福`
+        : CONFIG.senderSignature;
     }
 
     /* ==================== 智能跨年倒计时 / 2027 星历 ==================== */
@@ -1720,6 +2145,59 @@
     const burstFlashes = [];
     const shockwaves = [];
     const lanterns = [];
+    const floatTexts = [];
+    let chargeState = null;
+
+    function spawnFloatText(x, y, text, color = "#ffe7ad") {
+      floatTexts.push({
+        x,
+        y,
+        vy: -0.75,
+        text,
+        color,
+        alpha: 1,
+        decay: 0.014
+      });
+    }
+
+    function spawnManualMeteor() {
+      const startX = Math.random() * viewW * 0.65 + viewW * 0.25;
+      const startY = Math.random() * viewH * 0.22 + 20;
+      const angle = Math.PI * 0.78 + (Math.random() - 0.5) * 0.1;
+      const speed = Math.random() * 6 + 9;
+      meteors.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed * 0.85,
+        len: Math.random() * 75 + 65,
+        life: 1,
+        decay: 0.015
+      });
+    }
+
+    function spawnTrailSpark(x, y) {
+      if (sparks.length > (isMobile ? 750 : 1400)) return;
+      const trailColors = ["#fff8eb", "#ffe38e", "#9ef3ff"];
+      for (let i = 0; i < 2; i++) {
+        sparks.push({
+          x: x + (Math.random() - 0.5) * 6,
+          y: y + (Math.random() - 0.5) * 6,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: (Math.random() - 0.5) * 0.9 - 0.25,
+          drag: 0.94,
+          gravity: 0.015,
+          alpha: 0.85,
+          decay: 0.036 + Math.random() * 0.014,
+          size: Math.random() * 1.1 + 0.6,
+          color: trailColors[Math.floor(Math.random() * trailColors.length)],
+          trail: [],
+          maxTrail: 2,
+          twinkle: true,
+          subBurst: false
+        });
+      }
+    }
 
     function resizeCanvas() {
       viewW = window.innerWidth;
@@ -2445,6 +2923,72 @@
         drawSkyLantern(lt, time);
       }
 
+      // 6. 长按夜空蓄力光环（蓄力放超级礼花）
+      if (chargeState) {
+        const heldMs = Date.now() - chargeState.startTime;
+        if (heldMs > 220) {
+          const ratio = Math.min(1, (heldMs - 220) / 700);
+          const pulse = 1 + Math.sin(time * 0.018) * 0.08;
+          const r = (18 + ratio * 28) * pulse;
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          const g = ctx.createRadialGradient(chargeState.x, chargeState.y, 2, chargeState.x, chargeState.y, r * 1.5);
+          g.addColorStop(0, `rgba(255, 240, 190, ${0.35 + ratio * 0.35})`);
+          g.addColorStop(1, "rgba(255, 210, 120, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(chargeState.x, chargeState.y, r * 1.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = `rgba(255, 232, 166, ${0.5 + ratio * 0.45})`;
+          ctx.lineWidth = 1.6 + ratio * 1.2;
+          ctx.beginPath();
+          ctx.arc(chargeState.x, chargeState.y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio);
+          ctx.stroke();
+          ctx.restore();
+
+          // 向指尖汇聚的蓄力星尘
+          if (Math.random() < 0.45) {
+            const ang = Math.random() * Math.PI * 2;
+            const d = r + 14;
+            sparks.push({
+              x: chargeState.x + Math.cos(ang) * d,
+              y: chargeState.y + Math.sin(ang) * d,
+              vx: -Math.cos(ang) * 1.6,
+              vy: -Math.sin(ang) * 1.6,
+              drag: 0.96,
+              gravity: 0,
+              alpha: 0.85,
+              decay: 0.055,
+              size: 1.1,
+              color: "#ffe6a6",
+              trail: [],
+              maxTrail: 2,
+              twinkle: false,
+              subBurst: false
+            });
+          }
+        }
+      }
+
+      // 7. 浮动互动祝福字效
+      for (let i = floatTexts.length - 1; i >= 0; i--) {
+        const ft = floatTexts[i];
+        ft.y += ft.vy * dt;
+        ft.alpha -= ft.decay * dt;
+        if (ft.alpha <= 0) {
+          floatTexts.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ft.alpha);
+        ctx.font = "500 13.5px 'Songti SC', 'PingFang SC', serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+
       ctx.globalAlpha = 1;
       requestAnimationFrame(animateSky);
     }
@@ -2483,6 +3027,9 @@
     }
 
     let fortuneCursor = 0;
+    let latestFlippedFortune = FORTUNE_POOL[0];
+    let latestWishText = "2027 喜气洋洋，万事顺遂";
+
     function updateCarouselDots(activeIndex) {
       const dots = document.querySelectorAll("#carousel-dots .carousel-dot");
       dots.forEach((dot, idx) => {
@@ -2522,6 +3069,7 @@
           const wasFlipped = card.classList.contains("flipped");
           card.classList.toggle("flipped");
           if (!wasFlipped) {
+            latestFlippedFortune = item;
             const rect = card.getBoundingClientRect();
             spawnCardStardust(rect.left + rect.width / 2, rect.top + rect.height / 2);
             musicBox.playSparkleChime();
@@ -2550,13 +3098,24 @@
         musicBtn.classList.toggle("muted", !playing);
       }
 
-      // 1. 启封仪式（同步解锁微信音频上下文）
+      // 1. 启封仪式（同步解锁微信音频上下文 + 唤出互动小瑞羊）
       openLetterBtn.addEventListener("click", () => {
         envelopeOpened = true;
         envelopeScreen.classList.add("opened");
         musicBox.start();
         updateMusicButtonUI(true);
         setTimeout(() => launchFireworkShow("opening"), 240);
+        const sheepWrap = document.getElementById("sheep-buddy-wrap");
+        if (sheepWrap) {
+          setTimeout(() => {
+            sheepWrap.classList.add("ready");
+            const bubble = document.getElementById("sheep-bubble");
+            if (bubble) {
+              bubble.classList.add("show");
+              setTimeout(() => bubble.classList.remove("show"), 4200);
+            }
+          }, 1200);
+        }
       });
 
       // 2. 音乐开关
@@ -2580,25 +3139,74 @@
       finaleBtn.addEventListener("click", () => launchFireworkShow("grand"));
       heroFireworkBtn.addEventListener("click", () => launchFireworkShow("grand"));
 
-      // 4. 轻触空白夜空绽放烟火（精准区分微信上下滑动与轻触点按）
+      // 4. 夜空多重交互：轻触放烟火 / 点亮上升孔明灯 / 长按蓄力放超级大礼花 / 滑动留星尘
       let touchOrigin = null;
+      let lastTrailTime = 0;
+
       window.addEventListener("pointerdown", (e) => {
         if (!envelopeOpened) return;
         if (e.target.closest("button, a, input, .no-firework")) {
           touchOrigin = null;
+          chargeState = null;
           return;
         }
         touchOrigin = { x: e.clientX, y: e.clientY, t: Date.now() };
+        chargeState = { x: e.clientX, y: e.clientY, startTime: Date.now() };
+      }, { passive: true });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!envelopeOpened) return;
+        if (chargeState) {
+          const moved = Math.hypot(e.clientX - chargeState.x, e.clientY - chargeState.y);
+          if (moved > 18) chargeState = null;
+        }
+        const now = Date.now();
+        if (now - lastTrailTime > 36 && !e.target.closest("input")) {
+          lastTrailTime = now;
+          spawnTrailSpark(e.clientX, e.clientY);
+        }
       }, { passive: true });
 
       window.addEventListener("pointerup", (e) => {
+        const hadCharge = chargeState;
+        chargeState = null;
         if (!touchOrigin) return;
         const dist = Math.hypot(e.clientX - touchOrigin.x, e.clientY - touchOrigin.y);
         const elapsed = Date.now() - touchOrigin.t;
         touchOrigin = null;
-        if (dist < 12 && elapsed < 360) {
+
+        if (dist >= 16) return;
+
+        // 4a. 检测是否轻触到了正在上升的孔明灯
+        for (let i = lanterns.length - 1; i >= 0; i--) {
+          const lt = lanterns[i];
+          if (Math.hypot(e.clientX - lt.x, e.clientY - lt.y) < 38) {
+            lt.vy = Math.min(1.6, lt.vy + 0.35);
+            spawnCardStardust(lt.x, lt.y);
+            spawnFloatText(lt.x, lt.y - 26, "✦ 星愿加速升空");
+            musicBox.playSparkleChime();
+            return;
+          }
+        }
+
+        // 4b. 长按蓄力释放超级大礼花
+        if (hadCharge && elapsed >= 420) {
+          const power = Math.min(1.5, 1.18 + (elapsed - 420) / 1400);
+          const pickPalette = FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
+          explodeFirework(e.clientX, e.clientY, pickPalette, Math.random() < 0.5 ? "chrysanthemum" : "star", power, true);
+          spawnFloatText(e.clientX, e.clientY - 24, "✨ 蓄力超级礼花！");
+          return;
+        }
+
+        // 4c. 轻触空白夜空放一发烟火
+        if (elapsed < 420) {
           launchFirework(e.clientX, e.clientY);
         }
+      }, { passive: true });
+
+      window.addEventListener("pointercancel", () => {
+        touchOrigin = null;
+        chargeState = null;
       }, { passive: true });
 
       // 5. 移动端吉签横向滚动联动指示点
@@ -2659,6 +3267,7 @@
       wishForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const rawText = wishInput.value.trim() || "2027 喜气洋洋，万事顺遂";
+        latestWishText = rawText;
         wishInput.blur();
 
         spawnSkyLantern(rawText);
@@ -2671,7 +3280,7 @@
 
         const tag = document.createElement("div");
         tag.className = "wish-receipt-item";
-        tag.textContent = `✦ 星河已收悉：「${rawText}」· 2027 必有回响`;
+        tag.textContent = `✦ 星河已收悉：「${rawText}」· 轻触升空的孔明灯还能给它加速哦`;
         wishReceipts.prepend(tag);
         while (wishReceipts.children.length > 3) {
           wishReceipts.lastChild.remove();
@@ -2681,7 +3290,300 @@
         chips.forEach((c) => c.classList.remove("active"));
       });
 
-      // 8. 章节滚动渐显（带低版本内核兜底，确保绝不白屏隐藏）
+      // 8. 悬浮吉祥小瑞羊互动（摸摸领好运 + 召唤流星 + 每 5 次惊喜烟火）
+      const sheepBtn = document.getElementById("sheep-buddy-btn");
+      const sheepBubble = document.getElementById("sheep-bubble");
+      const sheepBadge = document.getElementById("sheep-pat-badge");
+      let sheepPats = 0;
+      let sheepBubbleTimer = null;
+      const SHEEP_LINES = [
+        "咩～2027 好运 +1，新年万事顺意！",
+        "摸摸瑞羊头，今年烦恼全溜走 ✨",
+        "三阳开泰！送你一颗专属许愿流星 🌠",
+        "叮！2027 吃不胖、睡得香、钱包鼓！",
+        "触发小羊惊喜彩蛋！送你一发金色星芒烟火 🎆",
+        "羊年节奏稳稳的，想做的事都能成！",
+        "元气满格！每天都有值得开心的小确幸 ☀️"
+      ];
+
+      if (sheepBtn) {
+        sheepBtn.addEventListener("click", () => {
+          sheepPats++;
+          sheepBtn.classList.remove("hop");
+          void sheepBtn.offsetWidth;
+          sheepBtn.classList.add("hop");
+
+          if (sheepBadge) {
+            sheepBadge.textContent = sheepPats;
+            sheepBadge.classList.add("show");
+          }
+
+          const rect = sheepBtn.getBoundingClientRect();
+          spawnCardStardust(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          spawnFloatText(rect.left + rect.width / 2 - 10, rect.top - 10, `🐑 好运 +${sheepPats}`);
+          musicBox.playSparkleChime();
+
+          let line = SHEEP_LINES[(sheepPats - 1) % SHEEP_LINES.length];
+          if (sheepPats % 5 === 0) {
+            line = `连摸 ${sheepPats} 下触发彩蛋！小羊为你放一发金色星芒烟火 🎆`;
+            launchFirework(viewW * (0.28 + Math.random() * 0.44), viewH * 0.22, {
+              shape: "star",
+              palette: FIREWORK_PALETTES[0],
+              scale: 1.25,
+              fast: true,
+              force: true
+            });
+          } else if (sheepPats % 3 === 0) {
+            spawnManualMeteor();
+          }
+
+          if (sheepBubble) {
+            sheepBubble.textContent = line;
+            sheepBubble.classList.add("show");
+            clearTimeout(sheepBubbleTimer);
+            sheepBubbleTimer = setTimeout(() => sheepBubble.classList.remove("show"), 3200);
+          }
+        });
+      }
+
+      // 9. 第五幕：隔空碰杯 & 微信双向回礼 + 生成 2027 羊年好运签图
+      const cheersBtn = document.getElementById("cheers-btn");
+      const cheersStatus = document.getElementById("cheers-status");
+      const replyInput = document.getElementById("reply-input");
+      const replyNameInput = document.getElementById("reply-name-input");
+      const replyChips = document.querySelectorAll(".reply-chip");
+      const copyReplyBtn = document.getElementById("copy-reply-btn");
+      const copyLinkReplyBtn = document.getElementById("copy-link-reply-btn");
+      const makePosterBtn = document.getElementById("make-poster-btn");
+      const posterModal = document.getElementById("poster-modal");
+      const posterImg = document.getElementById("poster-img");
+      const posterDownload = document.getElementById("poster-download");
+      const posterCloseBtn = document.getElementById("poster-close-btn");
+
+      let cheersCount = 0;
+      const CHEERS_REACTIONS = [
+        "🥂 干杯！接住 2027 丁未羊年的第一份好运！",
+        "🥂 再碰一杯！愿新的一年学业生活都顺风顺水！",
+        "🥂 三阳开泰连碰三杯！2027 喜气洋洋，开心翻倍！",
+        "🥂 隔空击掌成功！愿我们 2027 都能越来越好！"
+      ];
+
+      if (cheersBtn) {
+        cheersBtn.addEventListener("click", () => {
+          cheersCount++;
+          cheersBtn.classList.add("clink");
+          setTimeout(() => cheersBtn.classList.remove("clink"), 220);
+
+          const rect = cheersBtn.getBoundingClientRect();
+          spawnCardStardust(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          spawnFloatText(rect.left + rect.width / 2, rect.top - 12, `🥂 干杯 ×${cheersCount}`, "#ffe596");
+          musicBox.playSparkleChime();
+
+          // 左右两发交汇烟火模拟碰杯礼花
+          launchFirework(viewW * 0.42, viewH * 0.24, { startX: viewW * 0.15, shape: "chrysanthemum", palette: FIREWORK_PALETTES[0], fast: true, force: true });
+          launchFirework(viewW * 0.58, viewH * 0.24, { startX: viewW * 0.85, shape: "chrysanthemum", palette: FIREWORK_PALETTES[2], fast: true, force: true });
+
+          if (cheersStatus) {
+            const msg = CHEERS_REACTIONS[(cheersCount - 1) % CHEERS_REACTIONS.length];
+            cheersStatus.textContent = `${msg}（已隔空碰杯 ${cheersCount} 次）`;
+          }
+        });
+      }
+
+      replyChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          replyChips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          replyInput.value = chip.textContent.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, "").trim();
+        });
+      });
+
+      if (copyReplyBtn) {
+        copyReplyBtn.addEventListener("click", async () => {
+          const msg = (replyInput?.value || "").trim() || "收到你的 2027 羊年贺卡啦！也祝你新年喜气洋洋、万事顺遂";
+          const from = (replyNameInput?.value || "").trim();
+          const fortuneStr = latestFlippedFortune ? `我抽到了「${latestFlippedFortune.keyword}」上上签` : "";
+          const sign = from ? ` —— ${from}` : "";
+          const fullReply = `🐑 ${msg}！${fortuneStr ? "（" + fortuneStr + " ✨）" : ""}${sign}`;
+          const ok = await copyToClipboard(fullReply);
+          showToast(ok ? "已复制回信，去微信粘贴发送吧 💌" : "复制失败，请手动复制文字");
+        });
+      }
+
+      if (copyLinkReplyBtn) {
+        copyLinkReplyBtn.addEventListener("click", async () => {
+          const msg = (replyInput?.value || "").trim() || "2027 丁未羊年，祝你三阳开泰、开心顺遂！";
+          const from = (replyNameInput?.value || "").trim() || "你的好友";
+          const base = window.location.origin + window.location.pathname;
+          const q = new URLSearchParams();
+          if (urlParamsState.from) q.set("to", urlParamsState.from);
+          q.set("from", from);
+          q.set("msg", msg);
+          const shareUrl = `${base}?${q.toString()}`;
+          const ok = await copyToClipboard(shareUrl);
+          showToast(ok ? "已复制专属回礼链接，发回微信即可查收 🔗" : "复制失败，请手动复制链接");
+        });
+      }
+
+      // 纯原生离屏 Canvas 绘制 2027 丁未羊年好运签海报图（零外部库，微信可直接长按保存转发）
+      function generateFortunePoster() {
+        const w = 750;
+        const h = 1080;
+        const pc = document.createElement("canvas");
+        pc.width = w;
+        pc.height = h;
+        const g = pc.getContext("2d");
+
+        // 1. 深邃星河背景
+        const bg = g.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, "#1a2748");
+        bg.addColorStop(0.5, "#0f172c");
+        bg.addColorStop(1, "#070b14");
+        g.fillStyle = bg;
+        g.fillRect(0, 0, w, h);
+
+        const glow1 = g.createRadialGradient(w * 0.5, h * 0.24, 10, w * 0.5, h * 0.24, 340);
+        glow1.addColorStop(0, "rgba(243, 217, 177, 0.22)");
+        glow1.addColorStop(1, "rgba(243, 217, 177, 0)");
+        g.fillStyle = glow1;
+        g.fillRect(0, 0, w, h);
+
+        // 随机星辰
+        for (let i = 0; i < 95; i++) {
+          g.fillStyle = i % 3 === 0 ? "rgba(243,217,177,0.75)" : "rgba(255,255,255,0.55)";
+          g.beginPath();
+          g.arc(Math.random() * w, Math.random() * h, Math.random() * 1.8 + 0.5, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        // 外框金线
+        g.strokeStyle = "rgba(243, 217, 177, 0.42)";
+        g.lineWidth = 2;
+        g.strokeRect(32, 32, w - 64, h - 64);
+        g.strokeStyle = "rgba(243, 217, 177, 0.16)";
+        g.lineWidth = 1;
+        g.strokeRect(46, 46, w - 92, h - 92);
+
+        // 顶部眉标
+        g.fillStyle = "#f3d9b1";
+        g.font = "400 22px Georgia, serif";
+        g.textAlign = "center";
+        g.fillText("2027 · YEAR OF THE GOAT · DINGWEI", w / 2, 118);
+
+        // 大号 2027 + 元旦快乐
+        const yrGrad = g.createLinearGradient(w * 0.25, 160, w * 0.75, 290);
+        yrGrad.addColorStop(0, "#fffdf9");
+        yrGrad.addColorStop(0.5, "#f5dcb4");
+        yrGrad.addColorStop(1, "#cde2fb");
+        g.fillStyle = yrGrad;
+        g.font = "300 132px Georgia, serif";
+        g.fillText("2027", w / 2, 268);
+
+        g.fillStyle = "#fcf8f2";
+        g.font = "400 40px 'Songti SC', 'PingFang SC', serif";
+        g.fillText("丁 未 羊 年 · 三 阳 开 泰", w / 2, 340);
+
+        // 签文卡片主体（兼容所有老版本微信 WebView 的圆角矩形绘制）
+        g.fillStyle = "rgba(24, 34, 58, 0.85)";
+        g.strokeStyle = "rgba(243, 217, 177, 0.36)";
+        g.lineWidth = 1.5;
+        const rx = 78, ry = 396, rw = w - 156, rh = 380, rr = 26;
+        g.beginPath();
+        g.moveTo(rx + rr, ry);
+        g.lineTo(rx + rw - rr, ry);
+        g.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rr);
+        g.lineTo(rx + rw, ry + rh - rr);
+        g.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rr, ry + rh);
+        g.lineTo(rx + rr, ry + rh);
+        g.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rr);
+        g.lineTo(rx, ry + rr);
+        g.quadraticCurveTo(rx, ry, rx + rr, ry);
+        g.closePath();
+        g.fill();
+        g.stroke();
+
+        const f = latestFlippedFortune || FORTUNE_POOL[0];
+        g.fillStyle = "#f3d9b1";
+        g.font = "400 24px 'Songti SC', 'PingFang SC', serif";
+        g.fillText(`✦  ${f.rank} · ${f.tag}  ✦`, w / 2, 464);
+
+        g.fillStyle = "#ffffff";
+        g.font = "600 58px 'Songti SC', 'PingFang SC', serif";
+        g.fillText(f.keyword, w / 2, 558);
+
+        // 自动换行绘制签文
+        g.fillStyle = "rgba(252, 248, 242, 0.88)";
+        g.font = "300 27px 'Songti SC', 'PingFang SC', serif";
+        const chars = Array.from(f.verse);
+        let line = "";
+        let y = 632;
+        for (let i = 0; i < chars.length; i++) {
+          const test = line + chars[i];
+          if (g.measureText(test).width > w - 240) {
+            g.fillText(line, w / 2, y);
+            line = chars[i];
+            y += 44;
+          } else {
+            line = test;
+          }
+        }
+        if (line) g.fillText(line, w / 2, y);
+
+        // 心愿与署名栏
+        g.fillStyle = "rgba(243, 217, 177, 0.92)";
+        g.font = "400 25px 'Songti SC', 'PingFang SC', serif";
+        g.fillText(`🏮 我的 2027 心愿：「${latestWishText}」`, w / 2, 858);
+
+        const signer = (replyNameInput?.value || "").trim() || urlParamsState.to || "2027 幸运收信人";
+        g.fillStyle = "rgba(205, 226, 251, 0.78)";
+        g.font = "400 22px 'Songti SC', 'PingFang SC', serif";
+        g.fillText(`持签人：${signer}  ·  2027.01.01`, w / 2, 922);
+
+        g.fillStyle = "rgba(243, 217, 177, 0.56)";
+        g.font = "400 19px Georgia, serif";
+        g.fillText("pjbhly.github.io/2027", w / 2, 998);
+
+        return pc.toDataURL("image/png");
+      }
+
+      if (makePosterBtn && posterModal) {
+        makePosterBtn.addEventListener("click", () => {
+          const dataUrl = generateFortunePoster();
+          if (posterImg) posterImg.src = dataUrl;
+          if (posterDownload) posterDownload.href = dataUrl;
+          posterModal.classList.add("open");
+          musicBox.playSparkleChime();
+        });
+        posterCloseBtn?.addEventListener("click", () => posterModal.classList.remove("open"));
+        posterModal.addEventListener("click", (e) => {
+          if (e.target === posterModal) posterModal.classList.remove("open");
+        });
+      }
+
+      // 10. 手机摇一摇放惊喜烟火（无权限弹窗打扰，安卓/支持设备即刻生效）
+      let lastShakeAt = 0;
+      if ("DeviceMotionEvent" in window) {
+        window.addEventListener("devicemotion", (e) => {
+          if (!envelopeOpened) return;
+          const acc = e.accelerationIncludingGravity;
+          if (!acc) return;
+          const mag = Math.abs(acc.x || 0) + Math.abs(acc.y || 0) + Math.abs(acc.z || 0);
+          const now = Date.now();
+          if (mag > 32 && now - lastShakeAt > 1800) {
+            lastShakeAt = now;
+            launchFirework(viewW * (0.25 + Math.random() * 0.5), viewH * 0.22, {
+              shape: "star",
+              palette: FIREWORK_PALETTES[0],
+              scale: 1.25,
+              fast: true,
+              force: true
+            });
+            showToast("✨ 摇出一发 2027 惊喜羊年烟火！");
+          }
+        }, { passive: true });
+      }
+
+      // 11. 章节滚动渐显（带低版本内核兜底，确保绝不白屏隐藏）
       const chapters = document.querySelectorAll(".chapter");
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
