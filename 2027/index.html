@@ -1652,7 +1652,7 @@
   <div class="poster-modal no-firework" id="poster-modal" role="dialog" aria-modal="true">
     <div class="poster-sheet">
       <img id="poster-img" class="poster-img" alt="2027 丁未羊年好运签图" />
-      <div class="poster-tip">✨ 长按上方图片即可保存到相册，留作 2027 新年纪念</div>
+      <div class="poster-tip">✨ 长按图片即可保存到相册，留作 2027 纪念</div>
       <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
         <a id="poster-download" class="reply-action-btn primary" download="2027-dingwei-lucky-sheep.png" style="text-decoration:none">保存签图 PNG</a>
         <button type="button" class="reply-action-btn" id="poster-close-btn">关闭</button>
@@ -3701,8 +3701,8 @@
         // 远空柔光与背景烟火、孔明灯
         drawPosterFirework(g, 134, 152, 64, "#ffe28a", "#ff8d5c");
         drawPosterFirework(g, 622, 178, 56, "#9ef3ff", "#ffe28a");
-        drawPosterLantern(g, 634, 342, 1.05);
-        drawPosterLantern(g, 114, 386, 0.76);
+        drawPosterLantern(g, 644, 296, 0.96);
+        drawPosterLantern(g, 108, 306, 0.74);
 
         // 细碎繁星
         for (let i = 0; i < 88; i++) {
@@ -3788,23 +3788,29 @@
         g.font = "400 18px serif";
         g.fillText("✦", w / 2, 688);
 
-        // 自动换行绘制签文
+        // 自动换行绘制签文（支持中文标点避头尾，绝不出现孤立句号）
         g.fillStyle = "rgba(252, 248, 242, 0.9)";
-        g.font = "300 27px 'Songti SC', 'PingFang SC', serif";
+        g.font = "300 26px 'Songti SC', 'PingFang SC', serif";
         const chars = Array.from(f.verse);
+        const lines = [];
         let line = "";
-        let y = 738;
+        const maxTextW = w - 204;
         for (let i = 0; i < chars.length; i++) {
-          const test = line + chars[i];
-          if (g.measureText(test).width > w - 230) {
-            g.fillText(line, w / 2, y);
-            line = chars[i];
-            y += 44;
+          const ch = chars[i];
+          const test = line + ch;
+          const isPunct = /[，。！？、；：」》】）]/.test(ch);
+          if (g.measureText(test).width > maxTextW && !isPunct && line.length > 0) {
+            lines.push(line);
+            line = ch;
           } else {
             line = test;
           }
         }
-        if (line) g.fillText(line, w / 2, y);
+        if (line) lines.push(line);
+        const startY = lines.length <= 2 ? 752 : 736;
+        lines.forEach((ln, idx) => {
+          g.fillText(ln, w / 2, startY + idx * 44);
+        });
 
         // 5. 底部心愿与小羊纳福铭牌
         g.fillStyle = "rgba(243, 217, 177, 0.12)";
