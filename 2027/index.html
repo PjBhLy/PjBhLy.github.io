@@ -3432,12 +3432,20 @@
         { id: "mountains", name: "青黛山月" }
       ];
 
-      // 3. 小瑞羊四大独立造型部件（底座 × 头饰 × 表情 × 怀抱小物自由混搭！）
+      // 3. 小瑞羊五大独立造型画风 × 底座 × 头饰 × 表情 × 怀抱小物自由混搭！
+      const SHEEP_STYLES = [
+        { id: "sitting",  name: "坐姿团子羊" },
+        { id: "leaping",  name: "跃云奔腾羊" },
+        { id: "sleeping", name: "蜷睡酣梦羊" },
+        { id: "waving",   name: "探头招手羊" },
+        { id: "guofeng",  name: "国风烫金祥羊" }
+      ];
+
       const SHEEP_BASES = [
-        { id: "clouds",    name: "踏云小羊" },
-        { id: "moon-boat", name: "星舟小羊" },
-        { id: "snow-hill", name: "踏雪小羊" },
-        { id: "star-ring", name: "星盘小羊" }
+        { id: "clouds",    name: "踏祥云" },
+        { id: "moon-boat", name: "乘弯月" },
+        { id: "snow-hill", name: "卧雪丘" },
+        { id: "star-ring", name: "御星盘" }
       ];
 
       const SHEEP_HATS = [
@@ -3790,9 +3798,574 @@
         g.restore();
       }
 
-      // 辅助：模块化绘制千变万化的「2027 吉祥小瑞羊」原创插画
+      // 辅助：在头部坐标处绘制 6 款头饰（供多姿态小羊复用）
+      function drawSheepHat(g, hx, hy, hat, backdrop) {
+        g.save();
+        g.translate(hx, hy);
+        if (hat === "beanie") {
+          g.fillStyle = backdrop.scarf || "#3b889c";
+          g.beginPath();
+          g.arc(0, 0, 17, Math.PI, 0);
+          g.closePath();
+          g.fill();
+          g.fillStyle = "#fff9ef";
+          roundRectPath(g, -20, -3, 40, 8, 4);
+          g.fill();
+          g.beginPath();
+          g.arc(0, -19, 6.5, 0, Math.PI * 2);
+          g.fill();
+        } else if (hat === "crown") {
+          g.fillStyle = "#ffd66b";
+          g.beginPath();
+          g.moveTo(-14, -2);
+          g.lineTo(-10, -17);
+          g.lineTo(-3, -8);
+          g.lineTo(0, -21);
+          g.lineTo(3, -8);
+          g.lineTo(10, -17);
+          g.lineTo(14, -2);
+          g.closePath();
+          g.fill();
+        } else if (hat === "beret") {
+          g.save();
+          g.translate(4, -4);
+          g.rotate(0.14);
+          g.fillStyle = "#b83d39";
+          g.beginPath();
+          g.ellipse(0, 0, 23, 10, 0, 0, Math.PI * 2);
+          g.fill();
+          g.strokeStyle = "#f4cf7a";
+          g.lineWidth = 2.4;
+          g.beginPath();
+          g.moveTo(0, -10);
+          g.lineTo(2, -15);
+          g.stroke();
+          g.restore();
+        } else if (hat === "star-clip") {
+          g.fillStyle = "#ffe58f";
+          g.beginPath();
+          g.moveTo(0, -21);
+          g.quadraticCurveTo(0, -8, 12, -8);
+          g.quadraticCurveTo(0, -8, 0, 5);
+          g.quadraticCurveTo(0, -8, -12, -8);
+          g.quadraticCurveTo(0, -8, 0, -21);
+          g.fill();
+        } else if (hat === "flower") {
+          g.save();
+          g.translate(15, 2);
+          for (let p = 0; p < 5; p++) {
+            const a = (Math.PI * 2 * p) / 5;
+            g.fillStyle = p % 2 === 0 ? "#f79da4" : "#ffd0d4";
+            g.beginPath();
+            g.arc(Math.cos(a) * 6.5, Math.sin(a) * 6.5, 5.2, 0, Math.PI * 2);
+            g.fill();
+          }
+          g.fillStyle = "#ffe07d";
+          g.beginPath();
+          g.arc(0, 0, 3.4, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        }
+        g.restore();
+      }
+
+      // 姿态 2：跃云奔腾小瑞羊（灵动侧身腾跃姿态 + 迎风飘带）
+      function drawLeapingSheep(g, hat, prop, backdrop) {
+        g.save();
+        g.translate(2, 6);
+
+        // 迎风飘扬的喜庆围巾长丝带
+        g.fillStyle = backdrop.scarf || "#c84036";
+        g.beginPath();
+        g.moveTo(10, -12);
+        g.quadraticCurveTo(-24, -22, -62, -6);
+        g.quadraticCurveTo(-34, -4, -56, 8);
+        g.quadraticCurveTo(-18, 2, 12, -2);
+        g.closePath();
+        g.fill();
+
+        // 腾跃四蹄（前蹄欢快抬起，后蹄轻蹬祥云）
+        g.strokeStyle = "#c89b62";
+        g.lineWidth = 10;
+        g.lineCap = "round";
+        g.beginPath();
+        // 后腿
+        g.moveTo(-30, 18); g.quadraticCurveTo(-48, 30, -56, 36);
+        g.moveTo(-18, 22); g.quadraticCurveTo(-30, 36, -34, 42);
+        // 前腿
+        g.moveTo(16, 16);  g.quadraticCurveTo(34, 24, 46, 16);
+        g.moveTo(10, 20);  g.quadraticCurveTo(24, 34, 36, 30);
+        g.stroke();
+
+        // 蓬松侧身云朵羊毛身子 + 翘翘小圆尾
+        const wool = g.createLinearGradient(-40, -30, 30, 34);
+        wool.addColorStop(0, "#fffdf8");
+        wool.addColorStop(0.65, "#f8eedb");
+        wool.addColorStop(1, "#e6cfa8");
+        g.fillStyle = wool;
+        const puffs = [
+          [-48, 6, 11], // 小尾巴
+          [-32, 4, 21], [-14, -4, 24], [8, -2, 23],
+          [-22, 14, 19], [0, 14, 20], [18, 10, 17]
+        ];
+        g.beginPath();
+        puffs.forEach(([px, py, pr]) => {
+          g.moveTo(px + pr, py);
+          g.arc(px, py, pr, 0, Math.PI * 2);
+        });
+        g.fill();
+
+        // 颈部围巾与小铃铛
+        g.fillStyle = backdrop.scarf || "#c84036";
+        roundRectPath(g, 8, -16, 22, 13, 6);
+        g.fill();
+        g.fillStyle = "#f7cc68";
+        g.beginPath();
+        g.arc(26, -3, 6.5, 0, Math.PI * 2);
+        g.fill();
+
+        // 侧向昂扬可爱小脸
+        const face = g.createLinearGradient(20, -48, 64, -2);
+        face.addColorStop(0, "#fff5e4");
+        face.addColorStop(1, "#f2d5b1");
+        g.fillStyle = face;
+        g.beginPath();
+        g.ellipse(40, -24, 24, 20, -0.18, 0, Math.PI * 2);
+        g.fill();
+
+        // 后扫金色大卷角
+        g.strokeStyle = "#e6b96c";
+        g.lineWidth = 8.5;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(30, -40);
+        g.bezierCurveTo(6, -62, -6, -32, 12, -24);
+        g.bezierCurveTo(22, -20, 24, -30, 17, -34);
+        g.stroke();
+        g.strokeStyle = "#fff0c4";
+        g.lineWidth = 2.2;
+        g.beginPath();
+        g.moveTo(28, -42);
+        g.bezierCurveTo(9, -59, 0, -35, 13, -27);
+        g.stroke();
+
+        // 额头绒毛与小垂耳
+        g.fillStyle = "#fffdf8";
+        g.beginPath();
+        g.arc(34, -42, 11, 0, Math.PI * 2);
+        g.arc(46, -39, 9.5, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = "#f2ddc0";
+        g.beginPath();
+        g.ellipse(22, -24, 10, 6, -0.5, 0, Math.PI * 2);
+        g.fill();
+
+        // 欢快侧脸弯眼、腮红与微笑
+        g.strokeStyle = "#3a291c";
+        g.lineWidth = 2.6;
+        g.beginPath();
+        g.arc(45, -26, 4.8, Math.PI * 1.15, Math.PI * 1.85);
+        g.stroke();
+        g.fillStyle = "rgba(238, 142, 108, 0.38)";
+        g.beginPath();
+        g.ellipse(42, -18, 5.5, 3.2, 0, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = "#5c3f2a";
+        g.lineWidth = 1.8;
+        g.beginPath();
+        g.moveTo(56, -18); g.quadraticCurveTo(52, -12, 46, -15);
+        g.stroke();
+
+        // 头饰或右侧伴飞小福橘/小灯笼
+        if (hat !== "none") {
+          drawSheepHat(g, 40, -50, hat, backdrop);
+        }
+        if (prop === "lantern") {
+          drawPosterLantern(g, 74, -4, 0.72);
+        } else if (prop === "tangerine") {
+          g.fillStyle = "#ff9430";
+          g.beginPath(); g.arc(64, 24, 11, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#4caf70";
+          g.beginPath(); g.ellipse(68, 12, 5.5, 2.8, -0.4, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      }
+
+      // 姿态 3：蜷睡酣梦小懒羊（软萌团团睡姿 + 飘升美梦星泡）
+      function drawSleepingSheep(g, hat, prop, backdrop) {
+        g.save();
+        g.translate(0, 14);
+
+        // 蜷成一团的蓬松云朵小身子
+        const wool = g.createLinearGradient(0, -26, 0, 46);
+        wool.addColorStop(0, "#fffdf8");
+        wool.addColorStop(0.65, "#f8eedb");
+        wool.addColorStop(1, "#e5cea6");
+        g.fillStyle = wool;
+        const puffs = [
+          [-40, 16, 20], [-20, 4, 25], [6, 2, 26], [32, 12, 22],
+          [46, 22, 16], [-12, 22, 24], [18, 22, 24]
+        ];
+        g.beginPath();
+        puffs.forEach(([px, py, pr]) => {
+          g.moveTo(px + pr, py);
+          g.arc(px, py, pr, 0, Math.PI * 2);
+        });
+        g.fill();
+
+        // 身上盖着一条暖暖的新年小毯子/围巾
+        g.fillStyle = backdrop.scarf || "#c84036";
+        g.beginPath();
+        g.ellipse(14, 16, 28, 16, -0.1, Math.PI * 1.05, Math.PI * 1.95);
+        g.quadraticCurveTo(16, 28, -14, 22);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = "#f7d488";
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(-6, 16); g.quadraticCurveTo(14, 12, 34, 18);
+        g.stroke();
+
+        // 枕在爪爪上的圆润小脑袋（微微歪着）
+        g.save();
+        g.translate(-28, 2);
+        g.rotate(-0.14);
+
+        // 双小金角
+        g.strokeStyle = "#e6b96c";
+        g.lineWidth = 7.5;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(-14, -22); g.bezierCurveTo(-34, -36, -42, -14, -27, -8);
+        g.moveTo(14, -22);  g.bezierCurveTo(34, -36, 42, -14, 27, -8);
+        g.stroke();
+
+        // 软萌脸蛋 + 刘海
+        g.fillStyle = "#fff4e2";
+        g.beginPath();
+        g.ellipse(0, 0, 27, 23, 0, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = "#fffdf8";
+        g.beginPath();
+        g.arc(-12, -20, 10, 0, Math.PI * 2);
+        g.arc(0, -23, 12, 0, Math.PI * 2);
+        g.arc(12, -20, 10, 0, Math.PI * 2);
+        g.fill();
+
+        // 安详闭着的笑眼（向下弯弧）
+        g.strokeStyle = "#4a3425";
+        g.lineWidth = 2.4;
+        g.lineCap = "round";
+        g.beginPath();
+        g.arc(-10, -1, 5, Math.PI * 0.12, Math.PI * 0.88);
+        g.stroke();
+        g.beginPath();
+        g.arc(10, -1, 5, Math.PI * 0.12, Math.PI * 0.88);
+        g.stroke();
+
+        // 腮红与安心小嘴
+        g.fillStyle = "rgba(238, 142, 108, 0.36)";
+        g.beginPath();
+        g.ellipse(-16, 6, 5.5, 3.2, 0, 0, Math.PI * 2);
+        g.ellipse(16, 6, 5.5, 3.2, 0, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = "#6e4b35";
+        g.lineWidth = 1.8;
+        g.beginPath();
+        g.moveTo(-4, 7); g.quadraticCurveTo(0, 11, 4, 7);
+        g.stroke();
+
+        if (hat !== "none") {
+          drawSheepHat(g, 0, -29, hat, backdrop);
+        }
+        g.restore();
+
+        // 枕头小爪爪
+        g.fillStyle = "#c89b62";
+        roundRectPath(g, -42, 24, 15, 9, 4.5); g.fill();
+        roundRectPath(g, -22, 26, 15, 9, 4.5); g.fill();
+
+        // 飘升的金色美梦气泡与 Zzz
+        g.fillStyle = "rgba(255, 232, 174, 0.85)";
+        g.font = "600 18px Georgia, serif";
+        g.textAlign = "center";
+        g.fillText("z", 18, -32);
+        g.font = "600 24px Georgia, serif";
+        g.fillText("Z", 36, -50);
+        g.fillStyle = "rgba(255, 240, 200, 0.45)";
+        g.beginPath();
+        g.arc(6, -18, 4, 0, Math.PI * 2);
+        g.arc(54, -64, 6, 0, Math.PI * 2);
+        g.fill();
+
+        // 枕边小福橘或热饮
+        if (prop === "tangerine" || prop === "ingot") {
+          g.fillStyle = "#ff9430";
+          g.beginPath(); g.arc(54, 28, 11, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#4caf70";
+          g.beginPath(); g.ellipse(58, 16, 5.5, 2.8, -0.4, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      }
+
+      // 姿态 4：探头招手好奇羊（歪头举蹄打招呼 + 躲在祥云福袋后探头！）
+      function drawWavingSheep(g, hat, expr, prop, backdrop) {
+        g.save();
+        g.translate(0, 8);
+
+        // 后方半身蓬松羊毛
+        g.fillStyle = "#fffaf0";
+        g.beginPath();
+        g.arc(-28, 20, 22, 0, Math.PI * 2);
+        g.arc(28, 20, 22, 0, Math.PI * 2);
+        g.arc(0, 22, 28, 0, Math.PI * 2);
+        g.fill();
+
+        // 高高举起招手的小羊蹄（超有活力！）
+        g.save();
+        g.translate(42, 4);
+        g.rotate(0.42);
+        g.fillStyle = "#fffaf0";
+        g.beginPath(); g.ellipse(0, 6, 12, 16, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#c89b62";
+        roundRectPath(g, -8, -14, 16, 14, 7); g.fill();
+        // 招手动感小弧线
+        g.strokeStyle = "rgba(255, 232, 168, 0.85)";
+        g.lineWidth = 2;
+        g.lineCap = "round";
+        g.beginPath();
+        g.arc(14, -10, 8, -0.9, 0.4);
+        g.stroke();
+        g.restore();
+
+        // 微微歪着的可爱脑袋
+        g.save();
+        g.translate(-4, -22);
+        g.rotate(-0.09);
+
+        // 金色卷角
+        const drawHorn = (dir) => {
+          g.save();
+          g.scale(dir, 1);
+          g.strokeStyle = "#e6b96c";
+          g.lineWidth = 9;
+          g.lineCap = "round";
+          g.beginPath();
+          g.moveTo(21, -24);
+          g.bezierCurveTo(48, -42, 58, -12, 40, -2);
+          g.bezierCurveTo(30, 2, 26, -8, 33, -13);
+          g.stroke();
+          g.restore();
+        };
+        drawHorn(-1); drawHorn(1);
+
+        // 灵动翘耳
+        g.fillStyle = "#f2ddc0";
+        g.beginPath();
+        g.ellipse(-41, -4, 14, 7.5, -0.22, 0, Math.PI * 2);
+        g.ellipse(41, -4, 14, 7.5, 0.22, 0, Math.PI * 2);
+        g.fill();
+
+        // 脸蛋 + 蓬松刘海
+        const fg = g.createLinearGradient(0, -30, 0, 26);
+        fg.addColorStop(0, "#fff6e5");
+        fg.addColorStop(1, "#f2d6b3");
+        g.fillStyle = fg;
+        g.beginPath(); g.ellipse(0, 0, 33, 29, 0, 0, Math.PI * 2); g.fill();
+
+        g.fillStyle = "#fffdf8";
+        [[-20, -24, 12], [-7, -29, 14], [8, -29, 14], [20, -24, 12], [0, -22, 12]].forEach(([px, py, pr]) => {
+          g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.fill();
+        });
+
+        // 表情（支持俏皮 Wink / 星星眼 / 弯笑眼）
+        g.strokeStyle = "#3a291c";
+        g.lineWidth = 2.8;
+        g.lineCap = "round";
+        if (expr === "wink" || expr === "sparkle") {
+          g.fillStyle = "#2b201b";
+          g.beginPath(); g.arc(-13, -1, 4.3, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#ffffff";
+          g.beginPath(); g.arc(-14.4, -2.5, 1.6, 0, Math.PI * 2); g.fill();
+          if (expr === "wink") {
+            g.beginPath(); g.arc(13, -1, 5.4, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+          } else {
+            g.fillStyle = "#2b201b";
+            g.beginPath(); g.arc(13, -1, 4.3, 0, Math.PI * 2); g.fill();
+            g.fillStyle = "#ffffff";
+            g.beginPath(); g.arc(11.6, -2.5, 1.6, 0, Math.PI * 2); g.fill();
+          }
+        } else {
+          g.beginPath(); g.arc(-13, -1, 5.4, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+          g.beginPath(); g.arc(13, -1, 5.4, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+        }
+
+        // 腮红与开心露笑
+        g.fillStyle = "rgba(238, 142, 108, 0.36)";
+        g.beginPath();
+        g.ellipse(-20, 7, 6, 3.8, 0, 0, Math.PI * 2);
+        g.ellipse(20, 7, 6, 3.8, 0, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = "#9c6b48";
+        g.beginPath(); g.ellipse(0, 5, 3, 2, 0, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = "#5c3f2a";
+        g.lineWidth = 2;
+        g.beginPath();
+        g.moveTo(0, 7); g.lineTo(0, 11);
+        g.moveTo(-6, 11); g.quadraticCurveTo(0, 16, 6, 11);
+        g.stroke();
+
+        if (hat !== "none") {
+          drawSheepHat(g, 0, -35, hat, backdrop);
+        }
+        g.restore();
+
+        // 前景喜庆红金「福」字大福袋（小羊从福袋后面探头！）
+        const bagGrad = g.createLinearGradient(0, 14, 0, 62);
+        bagGrad.addColorStop(0, "#d6483a");
+        bagGrad.addColorStop(1, "#94241e");
+        g.fillStyle = bagGrad;
+        g.beginPath();
+        g.ellipse(0, 40, 48, 24, 0, 0, Math.PI * 2);
+        g.fill();
+        // 金色束口带
+        g.strokeStyle = "#f7d484";
+        g.lineWidth = 3.2;
+        g.beginPath();
+        g.moveTo(-36, 24); g.quadraticCurveTo(0, 30, 36, 24);
+        g.stroke();
+        // 福袋正中圆金福印
+        g.fillStyle = "#f8d88e";
+        g.beginPath(); g.arc(0, 44, 15, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#9c2820";
+        g.font = "600 17px 'Songti SC', serif";
+        g.textAlign = "center";
+        g.fillText(prop === "ingot" ? "财" : (prop === "tangerine" ? "吉" : "福"), 0, 50);
+
+        g.restore();
+      }
+
+      // 姿态 5：国风烫金线条祥羊（东方美学烫金剪纸感昂首立羊 + 祥云暗纹！）
+      function drawGuofengRam(g, backdrop) {
+        g.save();
+        g.translate(0, 4);
+
+        // 背后双环日轮光晕
+        g.strokeStyle = "rgba(255, 224, 154, 0.52)";
+        g.lineWidth = 1.6;
+        g.beginPath(); g.arc(0, -10, 74, 0, Math.PI * 2); g.stroke();
+        g.strokeStyle = "rgba(255, 224, 154, 0.22)";
+        g.lineWidth = 1;
+        g.beginPath(); g.arc(0, -10, 86, 0, Math.PI * 2); g.stroke();
+
+        // 烫金渐变填充
+        const gold = g.createLinearGradient(-55, -65, 55, 55);
+        gold.addColorStop(0, "#fff8e2");
+        gold.addColorStop(0.45, "#f3cf84");
+        gold.addColorStop(1, "#c89342");
+        g.fillStyle = gold;
+
+        // 优雅昂首站立祥羊一笔连续闭合剪影（面朝右，前左蹄轻抬踏云）
+        g.beginPath();
+        // 头顶 -> 额头 -> 吻部鼻尖
+        g.moveTo(22, -40);
+        g.quadraticCurveTo(34, -38, 42, -31);
+        g.quadraticCurveTo(52, -29, 58, -24); // 昂首鼻尖
+        g.quadraticCurveTo(56, -16, 44, -15); // 下颌
+        // 颈前曲线 -> 饱满胸脯
+        g.quadraticCurveTo(36, -6, 33, 8);
+        g.quadraticCurveTo(30, 16, 23, 18);
+        // 支撑前腿
+        g.lineTo(22, 46);
+        g.lineTo(14, 46);
+        g.lineTo(13, 18);
+        // 流畅腹线
+        g.quadraticCurveTo(-2, 20, -16, 17);
+        // 前后两只后腿
+        g.lineTo(-14, 46);
+        g.lineTo(-22, 46);
+        g.lineTo(-26, 22);
+        g.lineTo(-34, 46);
+        g.lineTo(-42, 46);
+        g.lineTo(-39, 14);
+        // 圆润臀部与灵动小翘尾
+        g.quadraticCurveTo(-48, 8, -46, -2);
+        g.quadraticCurveTo(-56, -8, -50, -14); // 小翘尾尖
+        g.quadraticCurveTo(-44, -14, -40, -7);
+        // 舒展脊背 -> 修长颈背 -> 回到头顶
+        g.quadraticCurveTo(-18, -14, 6, -12);
+        g.quadraticCurveTo(14, -24, 16, -35);
+        g.quadraticCurveTo(18, -40, 22, -40);
+        g.closePath();
+        g.fill();
+
+        // 轻抬踏云的前右蹄
+        g.strokeStyle = gold;
+        g.lineWidth = 7;
+        g.lineCap = "round";
+        g.lineJoin = "round";
+        g.beginPath();
+        g.moveTo(24, 10);
+        g.lineTo(40, 20);
+        g.lineTo(34, 34);
+        g.stroke();
+
+        // 华美双旋祥羊大金角
+        g.strokeStyle = "#fff1c6";
+        g.lineWidth = 5.5;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(24, -36);
+        g.bezierCurveTo(6, -68, -20, -48, -6, -30);
+        g.bezierCurveTo(2, -22, 12, -28, 8, -36);
+        g.stroke();
+
+        g.strokeStyle = "rgba(243, 207, 132, 0.72)";
+        g.lineWidth = 3.2;
+        g.beginPath();
+        g.moveTo(28, -34);
+        g.bezierCurveTo(16, -60, -6, -48, 2, -34);
+        g.stroke();
+
+        // 羊身内镂空国风卷云纹（剪纸神韵！）
+        g.strokeStyle = backdrop.bgStops[0] || "#19274a";
+        g.lineWidth = 2.4;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(-24, 2);
+        g.bezierCurveTo(-18, -8, -4, -8, 2, 2);
+        g.bezierCurveTo(6, 10, -4, 14, -8, 8);
+        g.stroke();
+        g.beginPath();
+        g.arc(-28, 8, 5, Math.PI * 0.2, Math.PI * 1.6);
+        g.stroke();
+
+        // 精致眉眼点缀
+        g.fillStyle = backdrop.bgStops[0] || "#19274a";
+        g.beginPath();
+        g.arc(38, -26, 2.2, 0, Math.PI * 2);
+        g.fill();
+
+        // 祥羊飘带（红金飞天丝带增添节庆氛围）
+        g.strokeStyle = backdrop.scarf || "#c84036";
+        g.lineWidth = 3.2;
+        g.beginPath();
+        g.moveTo(24, -8);
+        g.bezierCurveTo(2, -32, -34, -26, -62, -16);
+        g.stroke();
+        g.strokeStyle = "rgba(255, 232, 174, 0.78)";
+        g.lineWidth = 1.4;
+        g.beginPath();
+        g.moveTo(24, -5);
+        g.bezierCurveTo(4, -26, -32, -20, -58, -11);
+        g.stroke();
+
+        g.restore();
+      }
+
+      // 辅助：模块化绘制千变万化的「2027 吉祥小瑞羊」原创插画（支持 5 款截然不同的羊造型）
       function drawPosterLuckySheep(g, cx, cy, traits, backdrop) {
-        const { base, hat, expr, prop } = traits;
+        const { style, base, hat, expr, prop } = traits;
         g.save();
         g.translate(cx, cy);
 
@@ -3845,7 +4418,6 @@
           g.beginPath();
           g.ellipse(0, 68, 86, 22, 0, 0, Math.PI * 2);
           g.fill();
-          // 点缀落梅花瓣
           g.fillStyle = "#f7bfc4";
           g.beginPath();
           g.arc(-44, 65, 3.5, 0, Math.PI * 2);
@@ -3869,7 +4441,49 @@
           drawCloud(0, 66, 1.12, "rgba(252, 236, 206, 0.32)");
         }
 
-        // 3. 蓬松云朵小羊身子
+        // 四角小星芒点缀工具
+        const drawStar4 = (sx, sy, sr, col) => {
+          g.fillStyle = col;
+          g.beginPath();
+          g.moveTo(sx, sy - sr);
+          g.quadraticCurveTo(sx, sy, sx + sr, sy);
+          g.quadraticCurveTo(sx, sy, sx, sy + sr);
+          g.quadraticCurveTo(sx, sy, sx - sr, sy);
+          g.quadraticCurveTo(sx, sy, sx, sy - sr);
+          g.fill();
+        };
+
+        // 3. 按 5 款独立造型画风分支渲染小羊本体！
+        if (style === "leaping") {
+          drawLeapingSheep(g, hat, prop, backdrop);
+          drawStar4(78, -56, 10, "#ffe596");
+          drawStar4(-80, 14, 8, "#b8d4f4");
+          g.restore();
+          return;
+        }
+        if (style === "sleeping") {
+          drawSleepingSheep(g, hat, prop, backdrop);
+          drawStar4(-78, -48, 9, "#ffe596");
+          drawStar4(80, 18, 7, "#b8d4f4");
+          g.restore();
+          return;
+        }
+        if (style === "waving") {
+          drawWavingSheep(g, hat, expr, prop, backdrop);
+          drawStar4(78, -54, 11, "#ffe596");
+          drawStar4(-78, 12, 8, "#b8d4f4");
+          g.restore();
+          return;
+        }
+        if (style === "guofeng") {
+          drawGuofengRam(g, backdrop);
+          drawStar4(80, -56, 11, "#ffe596");
+          drawStar4(-82, -26, 8, "#fff4d2");
+          g.restore();
+          return;
+        }
+
+        // 默认姿态 1：经典坐姿团子羊（支持全部 6 头饰 × 4 表情 × 6 小物）
         const woolGrad = g.createLinearGradient(0, -45, 0, 65);
         woolGrad.addColorStop(0, "#fffdf8");
         woolGrad.addColorStop(0.65, "#f8eedb");
@@ -4182,16 +4796,6 @@
         g.stroke();
 
         // 四角小星芒点缀
-        const drawStar4 = (sx, sy, sr, col) => {
-          g.fillStyle = col;
-          g.beginPath();
-          g.moveTo(sx, sy - sr);
-          g.quadraticCurveTo(sx, sy, sx + sr, sy);
-          g.quadraticCurveTo(sx, sy, sx, sy + sr);
-          g.quadraticCurveTo(sx, sy, sx - sr, sy);
-          g.quadraticCurveTo(sx, sy, sx, sy - sr);
-          g.fill();
-        };
         drawStar4(76, -56, 11, "#ffe596");
         drawStar4(-78, 16, 8, "#b8d4f4");
         drawStar4(84, 24, 7, "#fff4d2");
@@ -4266,6 +4870,7 @@
 
       // 纯原生离屏 Canvas 绘制「2027 丁未羊年自由混搭插画好运签图」
       function generateFortunePoster(randomizeAll = false) {
+        const styleObj = pickDifferent(SHEEP_STYLES, "style");
         const backdrop = pickDifferent(POSTER_BACKDROPS, "backdrop");
         const scenery  = pickDifferent(POSTER_SCENERIES, "scenery");
         const baseObj  = pickDifferent(SHEEP_BASES, "base");
@@ -4281,7 +4886,9 @@
           ? pickDifferent(POSTER_FORTUNES, "fortune")
           : (latestFlippedFortune || pickDifferent(POSTER_FORTUNES, "fortune"));
 
-        const comboLabel = `${baseObj.name} · ${hatObj.name} · ${propObj.name}`;
+        const comboLabel = styleObj.id === "guofeng"
+          ? `${styleObj.name} · ${baseObj.name}`
+          : `${styleObj.name} · ${hatObj.name} · ${propObj.name}`;
 
         const w = 750;
         const h = 1140;
@@ -4342,8 +4949,9 @@
         g.textAlign = "center";
         g.fillText(`✦  2027 丁未限定  ·  ${backdrop.name} × ${scenery.name}  ✦`, w / 2, 92);
 
-        // 3. 模块化手绘小瑞羊插画（底座 × 头饰 × 表情 × 怀抱小物自由组合）
+        // 3. 模块化手绘小瑞羊插画（5 款独立羊图案 × 底座 × 头饰 × 表情 × 怀抱小物自由组合）
         drawPosterLuckySheep(g, w / 2, 232, {
+          style: styleObj.id,
           base: baseObj.id,
           hat: hatObj.id,
           expr,
